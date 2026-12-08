@@ -1,231 +1,158 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DD.GG · 总控与站点 · 支付及代付管理原型</title><style>
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#eff1f5;color:#303741}.prototype-nav{height:60px;display:flex;align-items:center;gap:22px;padding:0 22px;background:#fff;border-bottom:1px solid #dfe5ee;box-shadow:0 2px 7px #13305709;position:relative;z-index:1}.prototype-nav strong{font-size:15px;white-space:nowrap}.switcher{display:flex;gap:4px;padding:4px;background:#edf2f8;border-radius:6px}.switcher button{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:4px;background:transparent;padding:8px 22px;color:#63738b}.switcher button[aria-pressed="true"]{background:#246dc5;color:white;box-shadow:0 1px 5px #17375824}.switcher button:focus-visible{outline:2px solid #3d8ee7;outline-offset:2px}.note{margin-left:auto;font-size:12px;color:#8491a3}iframe{position:absolute;left:0;top:60px;width:100%;height:calc(100% - 60px);border:0;background:#fff}@media(max-width:720px){.prototype-nav{padding:0 10px;gap:10px}.prototype-nav strong{font-size:12px}.switcher button{padding:8px 12px}.note{display:none}}@media print{.prototype-nav{display:none}iframe{top:0;height:100%}}
-</style></head><body><header class="prototype-nav"><strong>DD.GG · 支付及代付管理</strong><nav class="switcher" aria-label="切换后台原型"><button id="switch-control" type="button" aria-pressed="true" aria-controls="surface-control" onclick="switchSurface('control')">总控后台</button><button id="switch-site" type="button" aria-pressed="false" aria-controls="surface-site" onclick="switchSurface('site')">站点后台</button></nav><span class="note">开发说明在各端页面内查看</span></header>
+</style></head><body><header class="prototype-nav"><strong>DD.GG · 支付及代付管理</strong><nav class="switcher" aria-label="切换后台原型"><button id="switch-control" type="button" aria-pressed="true" aria-controls="surface-control" onclick="switchSurface('control')">总控后台</button><button id="switch-site" type="button" aria-pressed="false" aria-controls="surface-site" onclick="switchSurface('site')">站点后台</button></nav><span class="note">原型说明在各端页面内查看</span></header>
 <iframe id="surface-control" title="总控后台：支付与代付平台管理" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;DD.GG Admin · 支付平台管理&lt;/title&gt;&lt;style&gt;
 :root{--nav:#031927;--blue:#2986ef;--selected:#1b56a5;--line:#e9ebef;--text:#30353c}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eff0f5;color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #d7dbe0;background:#fff;color:#555d67;padding:7px 17px;border-radius:2px}button:hover{color:var(--blue);border-color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.primary:hover{background:#1674df;color:#fff}.textbutton{border:0;background:none;color:var(--blue);padding:3px 8px}.small{padding:4px 10px;font-size:13px}input,textarea,select{border:1px solid #d9dde3;padding:8px 12px;border-radius:2px;outline:none;color:#434a54;background:#fff}input:focus,textarea:focus,select:focus{border-color:var(--blue)}input:disabled,select:disabled,textarea:disabled{background:#f5f6f8;color:#9098a4}textarea{resize:vertical;min-height:72px}aside{position:fixed;inset:0 auto 0 0;width:234px;overflow:auto;background:var(--nav);color:#a8b5c2}.brand{height:67px;color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;padding:0 19px}.brand b{font-size:13px;padding:6px 4px;border:1px solid #c3a35c;border-radius:5px;color:#e8ca84}.nav{padding:17px 19px}.nav span{float:right}.nav.open{color:white}.sub{background:#102231;padding:13px 30px}.group{background:#102231;padding:15px 29px;color:#fff}.child{display:block;background:#102231;width:100%;border:0;text-align:left;border-radius:0;color:inherit;padding:13px 0 13px 60px}.child.on{background:var(--selected);color:#fff;border-right:3px solid #428bea}.child:hover{background:#19364b;color:#fff}.passive{cursor:default}.shell{margin-left:234px}.header{height:60px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}.crumb{color:#79818d}.crumb strong{font-weight:400;color:#535d69}.user{display:flex;align-items:center;gap:20px;font-size:13px}.usertime{color:#8c949c;font-size:12px}.tabs{height:39px;display:flex;align-items:end;gap:6px;background:white;padding-left:8px;border-bottom:1px solid #d7dce1}.tabs button{padding:6px 13px;border-color:var(--line);border-bottom:0}.tabs .on{background:var(--selected);color:white;border-color:var(--selected)}.workspace{padding:18px}.review{display:flex;align-items:center;gap:12px;color:#8d96a4;font-size:12px;margin-bottom:13px}.review b{color:#63758d}.review .tools{margin-left:auto;display:flex;gap:8px}.filter-card{background:white;padding:17px 22px;margin-bottom:17px}.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filters input,.filters select{width:220px;height:36px}.filters .actions{margin-left:auto;display:flex;gap:8px}.list-card{background:white;padding:10px 8px 17px}.list-tools{display:flex;justify-content:end;align-items:center;padding:0 12px 10px;gap:10px;min-height:45px}.tablewrap{overflow:auto;border:1px solid #eee}table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:1000px}th,td{text-align:center;border-right:1px solid #eee;border-bottom:1px solid #eee;padding:14px 12px;vertical-align:middle;overflow:hidden;text-overflow:ellipsis}th{background:#fafafa;font-weight:600;height:48px}td{height:72px;font-size:14px}th:last-child,td:last-child{border-right:0}tbody tr:nth-child(even){background:#fafafa}tbody tr:hover{background:#f5f8fc}th:nth-child(1){width:27%}th:nth-child(2){width:9%}th:nth-child(3){width:8%}th:nth-child(4){width:18%}th:nth-child(5){width:21%}th:nth-child(6){width:17%}.platform-name{font-size:14px;color:#3289df;white-space:normal;word-break:break-word}.copy{border:0;padding:0 5px;color:#3289df;background:none;vertical-align:middle;font-size:16px}.status{display:inline-block;font-size:12px;padding:1px 6px;border:1px solid #c2dda2;background:#f7ffed;color:#75a349}.status.off{border-color:#efb5b7;background:#fff1f2;color:#db5963}.date{font-size:13px;white-space:nowrap;line-height:1.9}.remark{color:#626b76}.op{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}.op .primary{padding:3px 10px}.footer{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:17px 8px 0;font-size:13px}.footer select{padding:4px 8px}.page{background:var(--selected);color:white;padding:3px 10px}.empty{height:210px;color:#a1a7b1}.bottom-note{font-size:12px;color:#98a1ae;margin-top:12px}.overlay{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}.dialog{width:760px;max-width:100%;max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:3px;box-shadow:0 15px 55px #0003}.dialog.wide{width:1100px}.dh{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.dh h2{font-size:18px;margin:0}.x{border:0;color:#9299a1;font-size:22px;padding:0 3px}.db{padding:22px 26px;overflow:auto}.df{border-top:1px solid var(--line);padding:16px 24px;display:flex;justify-content:flex-end;gap:10px}.formrow{display:grid;grid-template-columns:112px 1fr;gap:15px;align-items:start;margin:0 0 17px}.formrow&gt;label{text-align:right;padding-top:8px}.required:before{content:&#x27;* &#x27;;color:#f45b66}.formrow input:not([type=checkbox]),.formrow textarea,.formrow select{width:100%}.help{font-size:12px;color:#939aa6;margin-top:5px}.section{margin:17px 0 18px;background:#f7f8fa;padding:9px 12px;color:#6e7d8e;font-size:13px;font-weight:600}.summary{display:flex;flex-wrap:wrap;gap:14px;background:#f7f9fc;padding:12px 16px;margin-bottom:18px;font-size:13px;color:#647183}.summary b{color:#33495f}.notice{padding:12px 15px;background:#eff6ff;border:1px solid #dfeaff;border-radius:2px;color:#58799e;font-size:13px;line-height:1.7;margin-bottom:16px}.warning{background:#fff8ed;border-color:#f7e4c0;color:#95703b}.error{background:#fff1f2;padding:10px 14px;margin-bottom:15px;color:#cb495b}.error:empty{display:none}.toggle{position:relative;width:45px;height:25px;display:inline-block;margin-top:7px}.toggle input{position:absolute;opacity:0}.toggle span{position:absolute;inset:0;background:#c7cbd2;border-radius:18px;cursor:pointer}.toggle span:after{content:&#x27;&#x27;;width:21px;height:21px;position:absolute;left:2px;top:2px;background:white;border-radius:50%;box-shadow:0 1px 2px #0002}.toggle input:checked+span{background:var(--blue)}.toggle input:checked+span:after{left:22px}.mini-table{min-width:620px;font-size:13px;table-layout:auto}.mini-table th,.mini-table td{width:auto!important;height:auto;padding:10px 12px;font-size:13px}.mini-table td:first-child{text-align:left}.mini-table input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue)}.field-key{font-size:12px;color:#8d97a5;display:block}.strong-note{font-weight:600;color:#576a80}.template-empty{color:#929eac;font-size:13px;padding:6px 0}.preview-label{font-size:13px;font-weight:600;margin:17px 0 12px;color:#5a6a7d}.secret-state{border:1px solid #e2e7ef;background:#f8f9fb;color:#8b97a7;padding:9px 12px;border-radius:3px}.preview-controls{display:flex;align-items:center;gap:10px;margin-bottom:16px}.preview-controls select{width:180px}.toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:60;background:white;color:#528c43;border:1px solid #cfe7c7;border-radius:4px;padding:12px 24px;box-shadow:0 5px 25px #0001}.confirm{z-index:35}.confirm .dialog{width:570px}.doc{font-size:14px;line-height:1.9}.doc h1{font-size:24px;color:#365d87}.doc h2{font-size:19px;padding-bottom:8px;border-bottom:1px solid var(--line);margin:30px 0 14px}.doc h3{font-size:16px}.doc table{min-width:700px;table-layout:auto;line-height:1.7}.doc th,.doc td{width:auto!important;height:auto;text-align:left;white-space:normal;padding:10px;font-size:13px}.doc p{margin:12px 0}.doc ul{padding-left:22px}.doc li{margin:6px 0}.doc code{background:#f4f6f9;padding:1px 4px}.doc .tablewrap{margin:13px 0}.doc tr:hover{background:inherit}@media(max-width:1100px){aside{width:192px}.shell{margin-left:192px}.brand{font-size:17px;padding-left:13px}.child{padding-left:40px}.filters .actions{margin-left:0}.header{font-size:13px}.user{display:none}.workspace{padding:12px}}@media(max-width:680px){aside{display:none}.shell{margin:0}.filters input,.filters select{width:100%}.formrow{grid-template-columns:1fr;gap:4px}.formrow&gt;label{text-align:left}.overlay{padding:10px}.db{padding:16px}.review{flex-wrap:wrap}.review .tools{margin-left:0}.header{height:auto;padding:15px}.dialog{max-height:96vh}}@media print{aside,.shell,.dh,.df{display:none}.overlay{position:static;display:block;background:white;padding:0}.dialog,.dialog.wide{width:auto;max-height:none;box-shadow:none;display:block}.db{overflow:visible;padding:0}.doc{font-size:11px}.doc h2{break-after:avoid}.doc tr{break-inside:avoid}.doc table{min-width:0}}
 .filters&gt;label{display:flex;align-items:center;gap:12px;margin-right:22px;white-space:nowrap}.filters select{height:40px}.grant-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.site-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.site-option{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px}.site-option small{display:block;color:#8c98a6}.site-option input{width:17px;height:17px;accent-color:var(--blue)}.muted{color:#97a1ad}.wide-select{width:100%;margin-bottom:12px}.preview-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.result{padding:12px;background:#f5f8fc;margin-top:14px;color:#345c83}.result:empty{display:none}@media(max-width:680px){.site-grid{grid-template-columns:1fr}.filters&gt;label{width:100%;margin:0}}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;aside&gt;&lt;div class=&quot;brand&quot;&gt;&lt;b&gt;DD.GG&lt;/b&gt;DD.GG Admin&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;♧　站点厅主管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;♙　站点会员管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;☷　站点功能管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;◇　站点域名管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;⚙　站点场馆管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;nav open&quot;&gt;♧　站点金流管理&lt;span&gt;⌃&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;模版管理&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;订单管理&lt;/div&gt;&lt;div class=&quot;group&quot;&gt;三方管理　⌃&lt;/div&gt;&lt;div class=&quot;child passive&quot;&gt;币种管理&lt;/div&gt;&lt;button id=&quot;nav-pay&quot; class=&quot;child on&quot; onclick=&quot;navigate(&#x27;pay&#x27;)&quot;&gt;支付平台管理&lt;/button&gt;&lt;button id=&quot;nav-out&quot; class=&quot;child&quot; onclick=&quot;navigate(&#x27;out&#x27;)&quot;&gt;代付平台管理&lt;/button&gt;&lt;div class=&quot;child passive&quot;&gt;站点三方平台&lt;/div&gt;&lt;div class=&quot;child passive&quot;&gt;支付方式&lt;/div&gt;&lt;div class=&quot;child passive&quot;&gt;站点支付方式&lt;/div&gt;&lt;div class=&quot;child passive&quot;&gt;三方通道&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;⚙　总控系统管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;▤　总控报表管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;⊕　月结账单&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;/aside&gt;
-&lt;div class=&quot;shell&quot;&gt;&lt;header class=&quot;header&quot;&gt;&lt;div class=&quot;crumb&quot;&gt;☰　站点金流管理　/　三方管理　/　&lt;strong id=&quot;page-title&quot;&gt;支付平台管理&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;user&quot;&gt;&lt;span&gt;🇧🇷　巴西&lt;br&gt;&lt;span class=&quot;usertime&quot;&gt;巴西时间 UTC−3&lt;/span&gt;&lt;/span&gt;&lt;span&gt;总控管理员&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;&lt;div class=&quot;tabs&quot;&gt;&lt;button id=&quot;tab-pay&quot; class=&quot;on&quot; onclick=&quot;navigate(&#x27;pay&#x27;)&quot;&gt;支付平台管理&lt;/button&gt;&lt;button id=&quot;tab-out&quot; onclick=&quot;navigate(&#x27;out&#x27;)&quot;&gt;代付平台管理&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;workspace&quot;&gt;&lt;div class=&quot;review&quot;&gt;&lt;b&gt;需求原型 V1.6&lt;/b&gt;&lt;span&gt;总控平台配置 · 站点授权 · 商户联动&lt;/span&gt;&lt;div class=&quot;tools&quot;&gt;&lt;button class=&quot;small&quot; onclick=&quot;showAudit()&quot;&gt;操作记录&lt;/button&gt;&lt;button class=&quot;small&quot; onclick=&quot;showDoc()&quot;&gt;开发说明&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;section class=&quot;filter-card&quot;&gt;&lt;form id=&quot;search&quot; class=&quot;filters&quot;&gt;&lt;label&gt;商户：&lt;select id=&quot;q-site&quot; aria-label=&quot;商户&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;&lt;span id=&quot;platform-filter-label&quot;&gt;支付平台：&lt;/span&gt;&lt;select id=&quot;q-platform&quot; aria-label=&quot;平台&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;平台状态：&lt;select id=&quot;q-status&quot; aria-label=&quot;平台状态&quot;&gt;&lt;option value=&quot;&quot;&gt;全部&lt;/option&gt;&lt;option value=&quot;on&quot;&gt;启用&lt;/option&gt;&lt;option value=&quot;off&quot;&gt;禁用&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; onclick=&quot;resetFilters()&quot;&gt;重置&lt;/button&gt;&lt;button class=&quot;primary&quot; type=&quot;submit&quot;&gt;查询&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&lt;/section&gt;&lt;section class=&quot;list-card&quot;&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;名称/编码&lt;/th&gt;&lt;th&gt;状态&lt;/th&gt;&lt;th&gt;币种&lt;/th&gt;&lt;th&gt;说明&lt;/th&gt;&lt;th&gt;创建/更新时间&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;footer&quot;&gt;&lt;span id=&quot;count&quot;&gt;&lt;/span&gt;&lt;button id=&quot;prev&quot; class=&quot;small&quot; onclick=&quot;turnPage(-1)&quot;&gt;上一页&lt;/button&gt;&lt;span id=&quot;page&quot; class=&quot;page&quot;&gt;1&lt;/span&gt;&lt;button id=&quot;next&quot; class=&quot;small&quot; onclick=&quot;turnPage(1)&quot;&gt;下一页&lt;/button&gt;&lt;select id=&quot;page-size&quot; aria-label=&quot;每页条数&quot; onchange=&quot;setSize()&quot;&gt;&lt;option value=&quot;50&quot;&gt;50 条/页&lt;/option&gt;&lt;option value=&quot;100&quot;&gt;100 条/页&lt;/option&gt;&lt;option value=&quot;200&quot;&gt;200 条/页&lt;/option&gt;&lt;option value=&quot;500&quot;&gt;500 条/页&lt;/option&gt;&lt;option value=&quot;1000&quot;&gt;1000 条/页&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/section&gt;&lt;div class=&quot;bottom-note&quot;&gt;交互演示使用虚构配置与关联数据；操作仅在本页面生效，不连接支付服务。&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;shell&quot;&gt;&lt;header class=&quot;header&quot;&gt;&lt;div class=&quot;crumb&quot;&gt;☰　站点金流管理　/　三方管理　/　&lt;strong id=&quot;page-title&quot;&gt;支付平台管理&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;user&quot;&gt;&lt;span&gt;🇧🇷　巴西&lt;br&gt;&lt;span class=&quot;usertime&quot;&gt;巴西时间 UTC−3&lt;/span&gt;&lt;/span&gt;&lt;span&gt;总控管理员&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;&lt;div class=&quot;tabs&quot;&gt;&lt;button id=&quot;tab-pay&quot; class=&quot;on&quot; onclick=&quot;navigate(&#x27;pay&#x27;)&quot;&gt;支付平台管理&lt;/button&gt;&lt;button id=&quot;tab-out&quot; onclick=&quot;navigate(&#x27;out&#x27;)&quot;&gt;代付平台管理&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;workspace&quot;&gt;&lt;div class=&quot;review&quot;&gt;&lt;b&gt;需求原型 V1.7&lt;/b&gt;&lt;span&gt;总控平台配置 · 站点授权 · 商户联动&lt;/span&gt;&lt;div class=&quot;tools&quot;&gt;&lt;button class=&quot;small&quot; onclick=&quot;showAudit()&quot;&gt;操作记录&lt;/button&gt;&lt;button class=&quot;small&quot; onclick=&quot;showDoc()&quot;&gt;原型说明&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;section class=&quot;filter-card&quot;&gt;&lt;form id=&quot;search&quot; class=&quot;filters&quot;&gt;&lt;label&gt;商户：&lt;select id=&quot;q-site&quot; aria-label=&quot;商户&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;&lt;span id=&quot;platform-filter-label&quot;&gt;支付平台：&lt;/span&gt;&lt;select id=&quot;q-platform&quot; aria-label=&quot;平台&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;平台状态：&lt;select id=&quot;q-status&quot; aria-label=&quot;平台状态&quot;&gt;&lt;option value=&quot;&quot;&gt;全部&lt;/option&gt;&lt;option value=&quot;on&quot;&gt;启用&lt;/option&gt;&lt;option value=&quot;off&quot;&gt;禁用&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; onclick=&quot;resetFilters()&quot;&gt;重置&lt;/button&gt;&lt;button class=&quot;primary&quot; type=&quot;submit&quot;&gt;查询&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&lt;/section&gt;&lt;section class=&quot;list-card&quot;&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;名称/编码&lt;/th&gt;&lt;th&gt;状态&lt;/th&gt;&lt;th&gt;币种&lt;/th&gt;&lt;th&gt;说明&lt;/th&gt;&lt;th&gt;创建/更新时间&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;footer&quot;&gt;&lt;span id=&quot;count&quot;&gt;&lt;/span&gt;&lt;button id=&quot;prev&quot; class=&quot;small&quot; onclick=&quot;turnPage(-1)&quot;&gt;上一页&lt;/button&gt;&lt;span id=&quot;page&quot; class=&quot;page&quot;&gt;1&lt;/span&gt;&lt;button id=&quot;next&quot; class=&quot;small&quot; onclick=&quot;turnPage(1)&quot;&gt;下一页&lt;/button&gt;&lt;select id=&quot;page-size&quot; aria-label=&quot;每页条数&quot; onchange=&quot;setSize()&quot;&gt;&lt;option value=&quot;50&quot;&gt;50 条/页&lt;/option&gt;&lt;option value=&quot;100&quot;&gt;100 条/页&lt;/option&gt;&lt;option value=&quot;200&quot;&gt;200 条/页&lt;/option&gt;&lt;option value=&quot;500&quot;&gt;500 条/页&lt;/option&gt;&lt;option value=&quot;1000&quot;&gt;1000 条/页&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/section&gt;&lt;div class=&quot;bottom-note&quot;&gt;交互演示使用虚构配置与关联数据；操作仅在本页面生效，不连接支付服务。&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div id=&quot;modal&quot; class=&quot;overlay&quot; hidden&gt;&lt;section class=&quot;dialog&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;modal-title&quot;&gt;&lt;div class=&quot;dh&quot;&gt;&lt;h2 id=&quot;modal-title&quot;&gt;&lt;/h2&gt;&lt;button class=&quot;x&quot; aria-label=&quot;关闭&quot; onclick=&quot;closeModal()&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;db&quot; id=&quot;modal-body&quot;&gt;&lt;/div&gt;&lt;div class=&quot;df&quot; id=&quot;modal-footer&quot;&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;div id=&quot;confirm-modal&quot; class=&quot;overlay confirm&quot; hidden&gt;&lt;section class=&quot;dialog&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;confirm-title&quot;&gt;&lt;div class=&quot;dh&quot;&gt;&lt;h2 id=&quot;confirm-title&quot;&gt;&lt;/h2&gt;&lt;button class=&quot;x&quot; aria-label=&quot;取消确认&quot; onclick=&quot;cancelConfirm()&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;db&quot; id=&quot;confirm-body&quot;&gt;&lt;/div&gt;&lt;div class=&quot;df&quot;&gt;&lt;button onclick=&quot;cancelConfirm()&quot;&gt;取消&lt;/button&gt;&lt;button class=&quot;primary&quot; id=&quot;confirm-submit&quot; onclick=&quot;executeConfirm()&quot;&gt;确认&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;toast&quot; id=&quot;toast&quot; hidden&gt;&lt;/div&gt;
-&lt;script id=&quot;specification&quot; type=&quot;text/plain&quot;&gt;# DD.GG Admin · 支付平台管理与代付平台管理
+&lt;script id=&quot;specification&quot; type=&quot;text/plain&quot;&gt;# DD.GG 总控 · 支付与代付平台管理原型说明
 
-版本：V1.6｜交付：单文件HTML交互原型及内嵌开发说明
+版本：V1.7｜更新日期：2026-12-08｜说明范围：业务关系、页面展示、操作规则与验收结果
 
-## 1. 功能目标与职责
+## 1. 要做什么
 
-在“站点金流管理 → 三方管理”下设置“支付平台管理”和“代付平台管理”两个同级菜单，分别管理充值代收、提现代付的平台定义。页面采用总控后台的深色侧栏、顶部全局工作页签、独立搜索卡片、白色列表卡片及蓝色操作按钮，不增加聚合入口或内容区双页签。
+在总控“站点金流管理 → 三方管理”下设置“支付平台管理”“代付平台管理”两个同级菜单。总控负责查看已接入的平台、修改平台名称，并指定哪些站点可以使用该平台。
 
-总控平台记录是站点商户页面“支付平台/代付平台”下拉的数据来源。本期总控仅支持修改平台名称和管理站点授权；平台接入、编码、业务类型、地址、币种、全局状态、说明及商户参数模板由开发维护；站点商户记录负责商户名称、商户号、公钥/密钥等具体账户参数。平台定义中不录入站点商户号和真实密钥。
+本期不提供新增平台、删除平台、全局启停、参数模板配置或货币单位配置入口。平台由开发完成接入；运营在页面中只能修改平台名称及管理站点授权。其他配置允许查看，不允许修改。接口、数据结构、缓存、并发控制和发布方式由开发确定，以下说明约定最终业务行为。
 
-同一服务商的支付和代付是两条独立业务记录，以platformId和type识别，由开发分别维护接入配置、参数模板及状态；启停其中一种业务不影响另一种。内部平台ID、平台编码、业务类型一经创建不允许修改。
+## 2. 业务对象与关系
 
-## 2. 页面展示要求
-
-| 区域 | 显示内容 | 操作要求 |
+| 对象 | 业务含义 | 谁负责维护 |
 |---|---|---|
-| 支付平台管理 | 商户、支付平台、平台状态筛选 | 仅展示PAYIN平台定义 |
-| 代付平台管理 | 商户、代付平台、平台状态筛选 | 仅展示PAYOUT平台定义 |
-| 列表 | 名称/编码、状态、币种、说明、创建/更新时间、操作 | 字段按此顺序排列，表头和数据居中，浅灰表头与隔行底色；名称/编码显示平台名称及编码，编码可复制 |
-| 状态列 | 启用为绿色标签，禁用为红色标签 | 只读显示开发维护的全局状态；本期无平台启停开关 |
-| 创建/更新时间 | 上行创建时间，下行更新时间 | 巴西时间America/Sao_Paulo，格式YYYY-MM-DD HH:mm:ss；服务端存UTC |
-| 操作列 | 修改、站点授权 | 仅修改平台名称；站点授权管理平台使用范围 |
-| 分页 | 总条数、页码、每页条数 | 位于列表右下角；默认50条，支持50/100/200/500/1000，按用户及页面保存条数 |
-| 开发说明 | 原型右上角按钮 | 在本HTML打开完整需求；关闭后返回当前页面 |
+| 支付/代付平台 | 已接入的三方服务能力；支付用于充值代收，代付用于提现出款 | 开发维护接入配置及全局状态；总控运营可修改展示名称 |
+| 商户 / 站点 | 经营一个站点的主体；搜索项“商户”指该主体，例如762 | 站点基础资料沿用现有管理功能 |
+| 站点授权 | 指定某站点是否有资格使用某个平台 | 总控在当前平台的“站点授权”中维护 |
+| 商户账户 | 站点在某平台使用的商户号及相关接入参数 | 站点在支付/代付商户管理中维护 |
+| 通道 | 站点实际承接支付或代付业务的配置 | 沿用现有渠道管理功能，关联同站点、同业务类型的商户账户 |
 
-平台列表不提供新增、删除或全局启停操作；平台由开发接入，平台ID及历史引用长期保留。操作记录入口用于查看平台配置变更，受独立权限控制。平台列表及修改弹窗不展示参数模板、字段配置或模板预览入口。
+一个平台可授权多个站点，一个站点可获多个平台授权；获授权后，站点再配置商户账户。一个商户账户可关联多个同类型通道，一个通道只关联一个商户账户。授权不会自动创建账户、分配商户号、填写密钥或开启通道。
 
-## 3. 搜索与列表行为
+同一服务商的支付与代付分别管理。支付授权不等于代付授权，两类账户、平台状态和站点授权互不继承。平台改名不改变原有关联，也不修改站点商户账户名称或历史订单内容。
 
-- 搜索条件只展示“商户”“支付平台/代付平台”“平台状态”，按此顺序排列；右侧为重置、查询。不增加平台名称或编码输入框。
-- 商户：下拉单选，默认全部；商户指站点主体（siteId），并非支付账户merchantId。选项展示“商户编号 · 站点名称”，如“762 · 巴西站点1”；候选来自当前操作员可管理的站点。
-- 支付平台/代付平台：下拉单选，默认全部；按当前业务类型列出平台名称（包含禁用平台）。实际提交platformId，不按名称匹配；候选不因商户筛选而隐藏，避免无法查询禁用关系。
-- 平台状态：下拉单选，全部、启用、禁用，默认全部。仅筛选平台全局状态，不代表站点授权状态或商户账户状态。
-- 商户选择具体站点后，仅返回该站点存在授权关系的平台，包含授权已禁用的关系；未授权的平台不返回。选择全部商户时显示权限范围内全部平台定义，包含尚未分配站点的平台。需要授权其他平台时先将商户重置为全部，再打开目标平台的“站点授权”。
-- 查询：点击或回车生效，三个条件为AND组合，回到第1页。重置：三个条件恢复全部，回到第1页重新查询。选择条件但未点击查询不刷新列表。
-- 两个菜单分别保留筛选及分页状态。默认按创建时间倒序，相同时按platformId倒序。
-- 请求期间显示加载态；查询失败显示失败及重试入口；无匹配记录显示“暂无数据”。不将接口错误显示为空数据。
-- 文本按纯文本处理，说明为空显示“—”；长文本省略并悬停展示完整内容。
+## 3. 页面需要显示什么
 
-## 4. 修改平台名称
-
-支付、代付平台均由开发完成接入并写入平台配置，本期不提供新增平台按钮或创建接口。操作列保留“修改”和“站点授权”。“修改”弹窗展示平台名称及其他平台配置，只有平台名称可编辑，其余字段置灰只读；底部提供取消、保存按钮。
-
-| 项目 | 展示与校验规则 |
+| 区域 | 展示与交互要求 |
 |---|---|
-| 平台名称 | 必填，去除首尾空格后1–64字；同业务类型内大小写不敏感去重，排除当前记录 |
-| 只读配置 | 平台编码、请求地址、查询地址、回调地址、币种、平台状态、备注；展示当前配置值，空值显示“—”，控件置灰禁用，不允许输入、下拉选择或切换状态 |
-| 保存 | 只提交platformId、name、expectedVersion、idempotencyKey；后端仅允许修改name，同时更新更新时间、版本和审计记录 |
-| 无变化 | 提示名称未变化，不写库、不递增版本、不产生修改日志 |
-| 取消/关闭 | 有未保存修改时确认放弃；取消不更新数据 |
-| 校验失败 | 保留输入并显示错误；并发版本冲突提示刷新后重试，不覆盖他人变更 |
-| 保存成功 | 关闭弹窗，保留筛选及分页条件，刷新列表、平台下拉及授权弹窗中的平台名称 |
+| 导航 | 两个同级菜单；沿用总控深色侧栏、顶部工作页签、白色卡片和蓝色操作按钮，不增加聚合入口或内容区双页签 |
+| 支付平台搜索 | 商户、支付平台、平台状态，均为下拉单选；右侧重置、查询 |
+| 代付平台搜索 | 商户、代付平台、平台状态，均为下拉单选；右侧重置、查询 |
+| 列表 | 名称/编码、状态、币种、说明、创建/更新时间、操作，按此顺序排列；表头与数据居中，浅灰表头、隔行底色 |
+| 名称/编码 | 同时显示平台名称与编码，编码支持复制 |
+| 状态 | 启用绿色标签、禁用红色标签；只读，表示平台全局状态 |
+| 时间 | 上行创建时间、下行更新时间；按巴西时间显示，精确到秒 |
+| 操作 | 仅“修改”“站点授权” |
+| 分页 | 列表右下角显示总条数、页码、每页条数；默认50条，可选50/100/200/500/1000，记住个人条数设置 |
+| 说明入口 | 右上角“原型说明”；在当前页面打开，关闭后回到原位置 |
 
-平台编码、地址、币种、全局状态和备注仅用于查看，不参与名称修改提交。平台ID、业务类型作为系统关联信息；参数模板、货币单位继续不展示。后端拒绝额外配置字段，即使客户端移除禁用属性，也不能修改只读配置；不能使用通用对象覆盖方式写入平台记录。
+说明为空显示“—”；长文本省略并可查看完整内容。操作记录用于追溯变更，按权限开放。
 
-平台名称变更只改变展示名称，不改变platformId、商户账户别名、授权关系、通道路由、签名参数或历史订单快照。站点商户列表所属平台及平台筛选候选同步使用最新名称。
+## 4. 查询规则
 
-## 4.1 开发接入及SQL配置维护
+- 三项默认全部，平台状态选项为全部、启用、禁用。平台候选包含当前业务类型的启用及禁用平台。
+- “商户”候选仅包含操作员可管理的站点，显示商户编号与站点名称。选择具体商户后，只查询与该站点已有授权关系的平台，包含授权已禁用的关系；未授权的平台不在该查询结果中。
+- 商户为全部时，可看到权限范围内的全部平台，包括尚未授权给任何站点的平台。需为站点授权其他平台时，将商户重置为全部，再进入目标平台的站点授权。
+- 平台状态筛选只判断平台全局状态，不判断授权状态或商户账户状态。平台候选不随商户选择而隐藏。
+- 点击查询或按回车后生效，所有条件同时满足才展示；查询回到第1页。仅选择条件不立即刷新。
+- 重置恢复三项全部并重新查询；两类页面各自保留筛选和分页。默认按创建时间倒序，同时间按平台内部编号倒序。
+- 加载中、无数据、查询失败分别展示；失败提供重试提示，不用空列表代替失败。
 
-新增平台由开发完成协议接入、模板及后端校验、签名/验签、请求/查单/回调联调后写入平台配置。页面读取已接入平台记录；平台未就绪时不得进入站点新增商户候选。新接入平台默认不分配任何站点授权。
+## 5. 修改平台
 
-回调地址修改通过SQL由开发维护，不提供后台编辑入口。请求地址、查询地址等其他接入配置也不通过本期页面修改。回调地址与请求/查询地址分别保存、分别使用，不得混用；涉及三方登记的回调地址时，开发同步完成三方配置核对。
+点击修改打开弹窗。仅平台名称可编辑；平台编码、请求地址、查询地址、回调地址、币种、平台状态、备注均显示当前值并置灰，只读。空值显示“—”。不展示货币单位或参数模板。
 
-SQL变更应精确定位platformId和业务类型，保留变更前后值及操作记录，更新配置版本和更新时间，并使相关服务缓存失效。已经发送的订单仍按原配置版本完成查单、回调验签及对账；回调入口切换须兼容在途订单，不能因修改地址导致旧订单通知丢失。开发维护记录与后台名称/授权操作记录分别可追溯，不新增SQL操作界面。
-
-## 5. 平台参数模板由开发维护
-
-总控后台不提供参数模板的查看、编辑、发布或预览功能。开发依据各支付/代付平台的接入协议，核对所需字段、必填条件、格式及签名规则后，维护站点后台对应平台的商户表单模板，并通过受控配置发布或版本发版生效。运营只填写商户账户的实际参数，不配置模板结构。
-
-模板按平台编码＋业务类型管理，支付与代付分别定义。商户号、公钥、密钥、MD5密钥、APPID等字段是否显示、是否必填及如何校验，以该平台实际协议为准；不统一要求所有平台填写同一组字段。原型中的示例字段不代表真实平台接入协议。
-
-| 开发维护内容 | 站点页面展示与处理 |
+| 操作 | 业务规则 |
 |---|---|
-| 字段标识、名称及协议映射 | 选择平台后仅显示对应模板字段，不展示无关参数；禁止运营新增字段或修改字段含义 |
-| 必填及条件必填规则 | 必填字段显示红色星号，缺失时定位提示；条件必填按协议条件联动；前后端执行同一套规则 |
-| 控件、长度及格式 | 根据协议使用文本、长文本或秘密输入组件，提示正确格式；服务端拒绝未知字段及非法值 |
-| 凭据配置状态 | 编辑时不返回秘密原文，只显示是否已配置；未主动更换则保留原值，已配置的必填凭据不要求再次输入 |
-| 模板版本及适用类型 | 新增使用当前已发布版本；编辑读取账户绑定版本；每条账户及订单保留所用版本引用 |
+| 名称输入 | 必填，去除首尾空格后1–64字；同业务类型内不允许重名，英文大小写不同也视为重名 |
+| 保存 | 仅变更名称；其他配置、授权关系、商户账户和通道保持原有内容 |
+| 名称未变 | 提示“名称未变化”，不产生新的修改记录 |
+| 保存成功 | 关闭弹窗，保留查询条件和页码；列表、平台候选、授权标题及站点所属平台显示新名称 |
+| 保存失败 | 保留输入并说明原因；其他人已更新该记录时提示刷新，不能覆盖对方的修改 |
+| 取消/关闭 | 未保存内容不生效；有修改时确认是否放弃 |
 
-模板定义由后端维护并提供给站点表单使用，后端保存商户时按同一版本独立校验，不能仅修改前端表单或前端必填标记。开发接入平台时根据平台编码及业务类型关联已部署模板版本，总控修改名称不提交或改变模板定义及版本；没有就绪模板的平台不能开放给站点新增商户。
+平台全局状态由开发维护，本期页面只能查看和筛选。回调地址按已确定的范围由开发通过SQL维护，其他接入配置同样不在本期页面修改。配置调整不得导致已发送订单无法查询、接收通知或完成对账；具体处理方案由开发确定。
 
-MD5密钥是三方签名密钥，不按固定32位摘要校验；密钥类型、格式及最大长度由适配器协议规定。模板只保存字段定义，不保存实际商户密钥；秘密凭据由商户账户服务按现有加密与权限规则保存。
+## 6. 站点授权
 
-模板变更流程：开发核对最新协议 → 更新字段定义及后端校验/签名映射 → 验证新增与编辑商户、请求签名、查单及回调兼容性 → 发布新版本并刷新模板缓存。记录平台编码、业务类型、版本、变更字段、发布人及时间，供追溯，不新增总控模板操作入口。
+点击当前平台的“站点授权”打开弹窗。授权管理只影响当前平台与所选站点的关系，不能改变平台全局状态。
 
-已有商户不能被新模板直接覆盖。兼容变更按验证后的版本迁移方案执行；新增必填、字段删除或含义变化时，先明确存量账户补齐或转换方案，完成验证后再切换账户绑定版本。缺少新版本必填参数的账户不得启用新版本发起请求；旧订单仍使用原配置、凭据与模板版本完成查单、回调、验签及对账。发布失败可回退配置及服务版本，但不能丢弃已被账户或订单引用的版本。
+| 区域 | 页面要求与业务规则 |
+|---|---|
+| 顶部汇总 | 平台名称、站点总数、已授权数（启用/禁用）、未授权数；统计限定在操作员可管理的范围 |
+| 授权状态筛选 | 全部、启用、禁用、未授权，默认全部 |
+| 列表 | 厅主名称、商户/站点、授权状态、关联商户账户数、授权时间、最近操作人、操作 |
+| 关联商户账户数 | 该站点在当前平台配置的账户数，不包含已删除账户；授权本身不增加账户数 |
+| 授权时间 | 首次授权时间；后续启停更新最近操作人和操作记录 |
+| 操作列 | 未授权行显示“授权”；已授权行按当前状态显示“启用”或“禁用” |
+| 新增授权 | 支持多选、全选可授权站点、清空选择；默认授权启用；底部保存、取消 |
+| 已禁用授权 | 通过“启用”恢复，不能再次新增同一授权关系 |
 
-站点提交携带schemaVersion；提交期间模板版本变化返回SCHEMA_CHANGED，提示刷新字段，保留可兼容的非敏感输入、清空失效秘密输入。站点编辑弹窗不展示地区和所属站点；新增/编辑的字段和必填规则均由开发维护的对应平台模板决定。
+不显示“查看商户”“站点效果”或“站点效果预览”。本期不删除授权关系，取消使用资格通过禁用完成。
 
-## 6. 与站点商户页面的联动
+### 6.1 未授权站点范围
 
-| 总控数据/操作 | 站点页面展示 | 业务执行要求 |
+未授权站点来自现有站点管理中的启用站点，同时必须属于操作员可管理范围，且尚未获得当前平台授权。禁用站点直接过滤，不作为置灰选项显示。此规则同时用于未授权列表、筛选结果、新增候选、全选和未授权数量。
+
+新增授权还需站点与平台币种兼容。已有授权的站点即使后来被禁用，授权记录仍保留供查看和管理，但不能产生新业务。顶部站点总数等于已授权数加符合上述范围的未授权数，不等于系统内全部站点数量。
+
+### 6.2 保存与启停
+
+- 新增保存前，确认平台、所选站点、数量和授权状态。成功后更新列表及统计；授权不自动创建商户账户或开启通道。
+- 批量授权全部成功或全部失败。若保存时某站点已禁用、已被授权、超出权限或币种不兼容，整批不生效，说明具体原因并保留选择供调整。
+- 提交中防止重复点击；不能因重复操作产生重复关系。结果尚未明确时不能直接显示成功或引导重复授权。
+- 启停前二次确认，显示平台、站点及关联账户、通道、未完成订单数量，说明业务影响。失败保持原状态。
+- 平台全局禁用时允许预先配置授权，但授权启用也不能使该平台可用。后续新增站点不自动继承同厅主其他站点的授权；新接入平台默认未授权给任何站点。
+
+## 7. 状态如何共同生效
+
+能发起新业务须同时满足：平台已接入且全局启用、站点启用且币种匹配、本站对应平台授权启用、商户账户启用且参数有效、通道启用且符合现有业务限制。任一条件不满足，都不能发起新请求。
+
+| 状态变化 | 新增/维护账户 | 新业务与历史订单 |
 |---|---|---|
-| 支付平台启用、本站授权启用且接入就绪 | 支付商户新增“支付平台”下拉可选 | 必须匹配PAYIN、站点支持币种及有效平台授权 |
-| 代付平台启用、本站授权启用且接入就绪 | 代付商户新增“代付平台”下拉可选 | 必须匹配PAYOUT，不能将PAYIN编码用于代付 |
-| 平台模板 | 选择平台后动态显示公钥、密钥、MD5密钥、APPID等字段 | 商户提交依据相同schemaVersion校验 |
-| 平台名称修改 | 商户列表所属平台及平台筛选候选同步显示新名称 | 关联使用platformId，不能按名称关联；历史订单保留快照名称 |
-| 平台禁用 | 新增商户下拉不提供该平台；历史筛选仍可查，已有商户编辑保留原平台并标注禁用 | 不自动更改商户或通道自身的启停设置；禁止新请求及将商户由禁用改启用 |
-| 平台恢复启用 | 符合条件时重新进入新增候选 | 商户和通道原有禁用状态不自动恢复为启用 |
-| 请求/查询/回调地址 | 站点商户不展示、不编辑 | 由支付服务按配置版本读取，不能返回给无权限站点浏览器 |
-| 币种 | 用于校验商户后续绑定通道的币种 | 通道币种必须兼容；接口金额格式由开发维护的适配器处理 |
+| 未授权或授权禁用 | 新增候选不显示该平台；已有账户保留，可查看、改名称/备注或禁用；不能启用或修改接入凭据 | 不允许新增或启用相关通道，不发起新请求；历史记录保留 |
+| 平台全局禁用 | 对所有站点生效；已有授权和账户保留 | 所有站点停止该平台新业务，单个站点启用授权不能覆盖此限制 |
+| 站点禁用 | 不再进入未授权候选；已有关系保留 | 该站点不能发起新业务 |
+| 恢复平台或授权 | 满足全部条件后，平台重新进入本站新增账户候选 | 不自动改变账户、通道原有启停状态，不自动补发挂起代付 |
+| 商户账户禁用 | 账户自身关闭，授权关系不变 | 关联通道停止通过该账户发起新请求，通道自身开关不变 |
+| 通道禁用 | 平台、授权和账户自身状态不变 | 该通道不能承接新业务，其他符合条件的通道不受影响 |
 
-生效条件：平台启用且接入就绪 AND 站点可用且币种匹配 AND 当前平台的本站授权启用 AND 商户账户启用且参数有效 AND 通道启用且业务限制通过。任意一项不满足均禁止发起新请求。没有授权记录默认拒绝；同一服务商的支付与代付授权分别管理，不互相继承。
+禁用完成后，尚未发送的任务不得继续发起新请求；未发送代付挂起等待人工处理，不自动切换平台或账户付款。已发送订单仍继续查询、接收通知、冲正及对账，不能因禁用丢失订单结果。恢复后挂起代付需人工复核，避免重复付款。
 
-现有“站点三方平台”中保存的站点商户号、签名密钥、公钥、私钥等账户数据必须与站点商户管理使用同一个账户数据源。私钥/签名密钥与新模板字段的对应关系由适配器明确映射，禁止将签名密钥直接一律改名为MD5密钥。总控旧入口如保留代维功能，必须复用相同写入服务及版本校验，不能建立第二套可独立修改的凭据。
+站点列表中的账户开关只表示账户自身状态，不代表最终可用性。平台或本站授权禁用时，在所属平台处提示原因；恢复资格后原因消失，账户自身禁用状态保留。
 
-## 6.1 站点授权页面与操作
+## 8. 平台参数与存量业务
 
-平台列表操作列提供“站点授权”。点击打开当前平台的授权弹窗，不新建重复菜单。顶部展示平台名称、站点总数、已授权数（启用/禁用）、未授权数；统计范围与操作者有权管理的站点范围一致。平台全局状态只读，授权操作不改变平台全局状态。
+总控不展示参数模板。开发核对各平台实际所需参数及必填规则，维护站点端对应平台的表单；站点选择平台后，仅显示该平台需要的字段。运营填写实际商户参数，不维护模板结构。
 
-| 区域 | 原型显示 | 开发规则 |
-|---|---|---|
-| 授权状态筛选 | 全部、启用、禁用、未授权 | 默认全部；未授权表示没有授权关系，且站点自身状态为启用；禁用站点不进入未授权列表 |
-| 授权列表 | 厅主名称、商户编号/站点名称、授权状态、关联商户账户数、授权时间、最近操作人、操作 | 展示当前可管理的已授权站点，以及启用中的未授权站点；账户数排除逻辑删除；授权时间为首次创建时间，最近操作人随变更更新 |
-| 新增授权 | 多选站点、全选可授权站点、清空选择、授权状态、保存/取消 | 只可选尚无关系、站点启用且币种兼容的站点；默认授权启用；已有禁用关系不能重复新增 |
-| 未授权站点操作 | 授权 | 打开新增授权弹窗并预选当前站点 |
-| 单行启停 | 授权启用行显示禁用，禁用行显示启用 | 二次确认显示平台、站点、账户/通道/未完成订单数；再次校验权限及expectedVersion |
+不同平台可要求不同的商户号、公钥、密钥、MD5密钥或APPID。未完成接入或参数表单未就绪的平台不能用于新增账户；示例字段不代表真实平台协议。已配置密钥只显示配置状态，不展示原文，未主动更换时保留原值。
 
-未授权站点的数据来源为站点管理中的站点主体列表。读取条件必须同时满足：当前操作员可管理、站点状态为启用、当前平台不存在授权关系。禁用站点由服务端直接过滤，不返回前端，不作为置灰选项展示。此规则同时作用于授权列表中的未授权记录、未授权筛选结果、新增授权候选和全选操作。新增候选另需满足平台币种兼容。未授权数量按过滤后的结果统计，顶部站点总数为已授权数加过滤后的未授权数；已存在授权关系的记录保留用于管理，不因站点禁用删除。
+参数要求变化需明确已有账户是否补充资料，不得静默覆盖原配置或影响已有订单处理。上线前核对现有平台、站点使用范围和账户通道关系；按确认的使用清单保留授权，不默认向全部站点开放，也不遗漏现有合法使用站点。新旧管理入口展示的账户配置应一致，不能出现两套互不相干的账户配置。
 
-保存前必须再次读取站点最新状态；若站点在弹窗打开后被禁用，本次批量授权全部拒绝，提示“所选站点已禁用，请刷新后重新选择”，不产生部分授权。
+## 9. 权限与操作记录
 
-新增授权允许批量选择，保存前确认平台、站点列表、数量及授权状态。批量在同一事务内全成功或全失败；提交期间禁用保存按钮。存在重复关系、越权站点或不兼容站点时全批拒绝，显示具体失败项且保留选择。超时通过幂等键查询保存结果，不直接重发。
+支付、代付分别控制查看、修改名称、查看授权、新增授权、启停授权和查看操作记录的权限。无查看权限不显示菜单；无对应操作权限不显示操作入口，并且不能通过其他方式越权执行。只能查看、操作被授权管理的站点范围。
 
-授权唯一键为platformId＋siteId；业务类型由platformId确定。授权记录保存status、createdAt、updatedAt、createdBy、updatedBy、version。站点后续新增不自动继承厅主已有授权；新增平台也不自动向全部站点开放。平台全局禁用时可以预先配置站点授权，但仍不能产生新业务。
+名称修改、授权新增及授权启停需可追溯：展示操作时间、操作人、平台、涉及站点、操作内容、变更前后及结果。开发维护的配置变更也需有记录可核查，但不新增SQL操作页面。记录不展示密钥原文。
 
-一期不提供删除授权；取消使用资格通过禁用实现，保留关系及审计记录。授权仅决定使用资格，不自动创建站点商户账户、不自动分配商户号、不修改密钥、不自动开启通道。
+## 10. 业务验收与原型演示
 
-## 6.2 授权变化与站点行为
+| 验收场景 | 应达到的结果 |
+|---|---|
+| 两类页面及查询 | 菜单独立；搜索只有商户、平台、平台状态；查询、重置、分页正确 |
+| 修改平台 | 只有名称可改，其他配置只读；名称校验有效，改名不改变授权、账户、通道或历史订单 |
+| 支付B只给5个站点 | 10个站点中仅762–766可用支付B；767–771不能新增该平台账户或发起业务；代付授权独立 |
+| 增加第6个站点 | 为767新增授权后，符合完整条件才可使用；不会自动出现商户账户或开启通道 |
+| 禁用及恢复授权 | 禁用阻止新业务且保留历史处理；恢复不自动启用账户/通道、不自动补发代付 |
+| 禁用站点过滤 | 未授权禁用站点不出现在列表、候选、全选或未授权数量中；提交时变为禁用则整批失败 |
+| 平台全局禁用 | 覆盖所有站点，不能通过本站授权启用绕过限制 |
+| 失败、重复及同时修改 | 失败说明原因；不重复授权、不覆盖他人变更、不显示虚假成功 |
+| 权限与追溯 | 无权站点不可访问，操作可追溯，密钥不外露 |
+| 原有业务接入 | 原账户、通道、历史订单关系保留，合法使用站点未遗漏 |
 
-| 授权情况 | 站点新增商户 | 已有商户与新请求 | 历史订单 |
-|---|---|---|---|
-| 未授权 | 候选隐藏，直接提交platformId也拒绝 | 不允许新建、启用或发起请求 | 不因缺少授权删除历史数据 |
-| 授权启用 | 平台全局启用且就绪时可选 | 商户与通道也启用且参数有效才允许新请求 | 继续处理 |
-| 授权禁用 | 候选隐藏，禁止新增 | 保留已有商户，可查看、改名称/备注或禁用；禁止启用、修改接入凭据、增加或启用通道、发起新请求，提示“站点授权已禁用” | 已发送订单继续查单、回调、验签、冲正、对账；未发送代付挂起 |
-| 重新启用授权 | 重新按完整条件提供候选 | 不修改账户/通道原有启停标记；挂起代付须人工复核后按原订单幂等处理，不自动补发或切换平台 | 原有处理不中断 |
-| 平台全局禁用 | 所有站点不可选 | 覆盖全部站点授权；不改各授权记录状态 | 与禁用授权的历史处理规则一致 |
-
-已有商户列表沿用原有列顺序；自身状态开关不冒充最终可用状态。平台禁用或站点授权禁用时，在所属平台单元格下方显示原因；详情保留原平台并显示同一原因。恢复资格后原因消失，商户自身禁用标记保留。站点编辑弹窗仍不展示地区、所属站点字段。
-
-后端在平台候选、模板读取、新增/启用商户、修改凭据、新增/启用通道、新请求路由以及实际向三方发送前统一校验授权。站点ID必须来自已认证会话，不能信任请求中的任意siteId；merchantId、channelId必须属于同一站点与平台。历史订单处理使用原订单归属及配置快照，不用“当前允许新业务”的条件阻断查单和回调。
-
-禁用提交完成后，尚未取得发送许可的新任务不得越过状态检查；状态变更与发送许可通过一致性状态/版本机制串行判定。已经取得许可并发送的请求作为在途订单处理。授权变更须递增版本并主动失效站点候选及路由缓存；缓存失效失败不可继续用旧授权发送。授权恢复不取消原订单幂等约束。
-
-## 6.3 十站点、三平台演示
-
-| 平台 | 初始全局状态 | 初始站点授权 | 预期 |
-|---|---|---|---|
-| 支付A · YOPAY | 启用 | 站点1–10启用 | 10个站点均可选 |
-| 支付B · PAY4Z | 启用 | 仅站点1–5启用 | 站点6–10不可选；直接提交同样拒绝 |
-| 支付C · 演示RSA | 禁用 | 无 | 不出现在任何站点新增候选中 |
-| 代付B · PAY4Z | 启用 | 仅站点1–2启用 | 支付B的授权不会扩展代付B范围 |
-
-操作演示：打开支付B的站点授权 → 为站点6新增授权 → 列表更新授权状态及统计数量 → 禁用站点6授权 → 再次启用。站点是否可以新增账户或发起请求，按第6.2节的完整生效条件执行。支付与代付授权独立管理。
-
-## 7. 全局平台状态与站点授权
-
-平台全局状态由开发维护，页面只读展示及筛选，本期不提供全局启停按钮。站点授权的启用/禁用仅作用于当前平台与当前站点，不能改变或覆盖平台全局状态。
-
-平台全局禁用时，所有站点均不得新增该平台商户或发起新请求；保留各站点授权、商户和通道自身状态。平台全局恢复后，只有站点授权、商户参数和通道等完整条件全部满足时才能恢复新业务，不自动补发挂起代付。
-
-授权禁用及开发维护的全局状态变更均以服务端实际发送前检查为准。已取得发送许可并发出的请求作为在途订单处理，继续查单、回调、验签、冲正及对账；未发送的代付任务挂起，禁止自动切换平台重复付款。
-
-状态或配置变更后更新版本并失效缓存。候选列表的缓存不得替代实际发送前的权威状态判断；历史订单保留原配置、凭据和模板版本引用。
-
-## 8. 接口金额处理
-
-总控平台列表及修改表单不展示“货币单位”，名称修改接口不接收该字段。币种字段保留，本期为BRL。
-
-开发根据各平台实际接入协议，在适配器中维护金额单位、精度、格式及转换规则。请求、回调、查单和对账统一使用相同的协议版本，不向运营提供配置开关。金额使用十进制定点计算；超出协议精度时拒绝，避免浮点误差、静默截断及重复换算。不通过本功能执行汇率换算。
-
-已有平台的单位定义迁入适配器配置；历史订单保留原金额解释规则和适配器版本，后续协议变化不能改变已有订单金额含义。
-
-## 9. 权限、接口与审计
-
-权限按PAYIN/PAYOUT独立配置：platform.{type}.view、editName、grant.view、grant.create、grant.status、audit。无查看权限不显示菜单，无对应操作权限隐藏按钮，后端独立鉴权。本期不配置平台新增、全局启停或模板编辑权限。
-
-| 能力 | 输入 | 返回与校验 |
-|---|---|---|
-| 查询平台 | type、siteId可选、platformId可选、platformStatus可选、page、pageSize | items、total；含platformId、name、code、status、currency、remark、createdAt、updatedAt、version；不返回地址及凭据 |
-| 读取平台编辑信息 | platformId | 平台名称、编码、请求/查询/回调地址、币种、状态、备注及version；校验当前用户类型与数据范围；地址仅向有权查看详情的总控用户返回，不返回凭据 |
-| 修改名称 | platformId、name、expectedVersion、idempotencyKey | 必填、长度、同类型唯一性、权限和版本；只更新名称及更新时间/版本，拒绝额外配置字段 |
-| 查询站点授权 | platformId、授权状态、page、pageSize | 有权限范围内的授权记录与启用中的未授权站点；统计与列表使用一致过滤条件 |
-| 新增授权候选 | platformId、站点检索条件、page、pageSize | 站点启用、当前无授权关系且币种兼容；禁用站点由服务端直接过滤 |
-| 批量新增授权 | platformId、siteIds、status、idempotencyKey | 保存时重新校验权限、站点状态、币种及重复关系；事务全成功或全失败 |
-| 授权影响预检查 | platformId、siteId | 授权版本、平台状态、账户/通道/未完成订单数 |
-| 更新授权状态 | platformId、siteId、status、expectedVersion、idempotencyKey | 重新校验权限、版本、站点状态；更新授权版本并通知缓存失效 |
-| 站点平台候选 | type、站点会话 | 按平台状态、本站授权、币种及就绪状态过滤，返回platformId、name、schemaVersion |
-| 站点模板读取 | platformId、merchantId可选 | 新增返回开发已发布版本；编辑返回账户绑定版本；不含秘密原文 |
-
-错误至少区分VALIDATION_ERROR、DUPLICATE_NAME、VERSION_CONFLICT、SITE_NOT_AUTHORIZED、SITE_AUTH_DISABLED、DUPLICATE_AUTHORIZATION、SCHEMA_CHANGED和FORBIDDEN。提交中禁用保存按钮；超时结果未知时按幂等键查询结果，不重复写入。查询失败显示重试入口，不当作空数据。
-
-名称修改记录平台ID/编码/类型、旧名称、新名称、操作时间、操作人、版本、结果及请求ID；授权新增/启停另记录站点及厅主、授权前后状态和影响数量。日志不保存真实密钥。SQL配置维护通过开发变更记录追溯，不伪装成后台名称修改日志。
-
-## 10. 迁移与验收
-
-上线前由开发核对现有平台ID、编码、PAYIN/PAYOUT类型、模板、地址、金额规则和订单引用；保留现有平台与商户账户，不重新创建同一平台。核对现有平台与站点使用清单，显式建立授权关系，再按站点灰度启用强校验；不能将所有站点默认授权，也不能不迁移直接全量拒绝。
-
-既有“站点三方平台”账户数据与站点商户管理使用同一个账户服务，不建立第二套密钥来源。旧三方平台菜单拆分为支付平台管理、代付平台管理，其余菜单保留。撤回页面版本时保留配置、授权、账户和订单历史记录。
-
-| 编号 | 验收场景 | 预期结果 |
-|---|---|---|
-| P01 | 页面及操作范围 | 两业务独立；无新增、删除、全局启停、模板及货币单位配置；操作列只有修改、站点授权 |
-| P02 | 搜索 | 商户、平台、平台状态AND组合；重置为全部；两页面分别保留筛选分页 |
-| P03 | 修改弹窗 | 仅平台名称可填写，其他配置置灰只读；参数模板、货币单位不展示；名称空值、超长、同类型重名被拒绝，无变化不写入 |
-| P04 | 写入边界 | 名称修改接口拒绝额外状态/地址/币种等字段；平台ID、配置和授权不被覆盖 |
-| P05 | 名称同步 | 列表、下拉、授权标题更新名称；账户别名和历史订单快照不变 |
-| P06 | 并发与重复提交 | 旧版本拒绝覆盖；幂等生效；失败保留输入 |
-| P07 | 开发配置维护 | SQL变更可追溯、更新版本并失效缓存；在途订单查单回调保持兼容 |
-| P08 | 开发维护模板 | 站点按平台协议展示字段并执行前后端必填校验；存量账户兼容迁移 |
-| A01 | 支付B初始5/10授权 | 仅762–766可选，767–771无资格；支付与代付独立 |
-| A02 | 授权新增/启停 | 授权不创建账户；禁用阻止新业务，保留账户、通道及历史订单；恢复不复活自身禁用账户 |
-| A03 | 禁用站点过滤 | 未授权禁用站点不出现在列表、候选、全选或未授权数量中；保存时已禁用整批拒绝 |
-| A04 | 重复及越权授权 | 唯一键、事务、版本和数据范围校验生效；禁用授权不能重复新增 |
-| A05 | 完整可用性 | 平台、站点、授权、商户参数和通道任一不可用均不发送新请求；未发送代付挂起不自动补发 |
-
-本HTML为离线原型，演示名称修改、查询、批量站点授权及授权启停，刷新恢复初始示例。开发接入、SQL修改、真实鉴权、数据库事务、缓存与资金订单处理需按本文联调验收；原型不执行SQL或真实支付请求。
+本联合HTML可切换总控与站点，两端演示数据各自独立，不实时联动。总控可演示查询、名称修改、批量授权和授权启停；刷新恢复初始数据，不调用真实支付服务。跨端授权生效、权限、订单及异常处理是正式系统需验收的业务结果，不表示离线原型已完成真实系统联调。
 &lt;/script&gt;&lt;script&gt;
 &#x27;use strict&#x27;;
 const $=id=&gt;document.getElementById(id),escapeHtml=v=&gt;String(v??&#x27;&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
@@ -269,7 +196,7 @@ function log(action,p,details){audit.unshift({time:now(),actor:&#x27;总控演�
 function commitForm(candidate){const p=findPlatform(formId),error=validateCandidate(candidate,p);if(error){formError(error);return}const name=candidate.name.trim();if(p.name===name){toast(&#x27;平台名称未变化&#x27;);return}const before=p.name;p.name=name;p.version++;p.updated=now();log(&#x27;修改名称&#x27;,p,&#x27;平台名称：&#x27;+before+&#x27; → &#x27;+name);closeModal(true);restoreFilters();toast(&#x27;保存成功&#x27;)}
 function showAudit(){dirty=false;modal(typeLabel(currentType)+&#x27;平台 · 操作记录&#x27;,`&lt;div class=&quot;tablewrap&quot;&gt;&lt;table class=&quot;mini-table&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;操作时间&lt;/th&gt;&lt;th&gt;操作人&lt;/th&gt;&lt;th&gt;平台&lt;/th&gt;&lt;th&gt;动作&lt;/th&gt;&lt;th&gt;变更说明&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${audit.filter(a=&gt;a.type===currentType).map(a=&gt;`&lt;tr&gt;&lt;td&gt;${a.time}&lt;/td&gt;&lt;td&gt;${a.actor}&lt;/td&gt;&lt;td&gt;${escapeHtml(a.name)}&lt;span class=&quot;field-key&quot;&gt;${a.code}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${a.action}&lt;/td&gt;&lt;td&gt;${escapeHtml(a.details)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td class=&quot;empty&quot; colspan=&quot;5&quot;&gt;暂无操作记录，请先完成一次配置操作&lt;/td&gt;&lt;/tr&gt;&#x27;}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;`,`&lt;button onclick=&quot;closeModal()&quot;&gt;关闭&lt;/button&gt;`,true)}
 function markdown(md){const out=[];let inTable=false,inList=false;const inline=s=&gt;escapeHtml(s).replace(/`([^`]+)`/g,&#x27;&lt;code&gt;$1&lt;/code&gt;&#x27;).replace(/\*\*([^*]+)\*\*/g,&#x27;&lt;strong&gt;$1&lt;/strong&gt;&#x27;);for(const line of md.split(&#x27;\n&#x27;)){if(line.startsWith(&#x27;|&#x27;)){if(!inTable){out.push(&#x27;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&#x27;);inTable=true}if(/^\|[\s:|\-]+\|$/.test(line))continue;out.push(&#x27;&lt;tr&gt;&#x27;+line.slice(1,-1).split(&#x27;|&#x27;).map(c=&gt;&#x27;&lt;td&gt;&#x27;+inline(c.trim())+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;);continue}if(inTable){out.push(&#x27;&lt;/table&gt;&lt;/div&gt;&#x27;);inTable=false}if(/^(- |\d+\. )/.test(line)){if(!inList){out.push(&#x27;&lt;ul&gt;&#x27;);inList=true}out.push(&#x27;&lt;li&gt;&#x27;+inline(line.replace(/^(- |\d+\. )/,&#x27;&#x27;))+&#x27;&lt;/li&gt;&#x27;);continue}if(inList){out.push(&#x27;&lt;/ul&gt;&#x27;);inList=false}const m=line.match(/^(#{1,3}) (.+)$/);if(m)out.push(`&lt;h${m[1].length}&gt;${inline(m[2])}&lt;/h${m[1].length}&gt;`);else if(line.trim())out.push(&#x27;&lt;p&gt;&#x27;+inline(line)+&#x27;&lt;/p&gt;&#x27;)}if(inTable)out.push(&#x27;&lt;/table&gt;&lt;/div&gt;&#x27;);if(inList)out.push(&#x27;&lt;/ul&gt;&#x27;);return out.join(&#x27;&#x27;)}
-function showDoc(){dirty=false;modal(&#x27;开发说明 · V1.6&#x27;,`&lt;article class=&quot;doc&quot;&gt;${markdown($(&#x27;specification&#x27;).textContent)}&lt;/article&gt;`,`&lt;button onclick=&quot;window.print()&quot;&gt;打印说明&lt;/button&gt;&lt;button class=&quot;primary&quot; onclick=&quot;closeModal()&quot;&gt;返回原型&lt;/button&gt;`,true)}
+function showDoc(){dirty=false;modal(&#x27;原型说明 · V1.7&#x27;,`&lt;article class=&quot;doc&quot;&gt;${markdown($(&#x27;specification&#x27;).textContent)}&lt;/article&gt;`,`&lt;button onclick=&quot;window.print()&quot;&gt;打印说明&lt;/button&gt;&lt;button class=&quot;primary&quot; onclick=&quot;closeModal()&quot;&gt;返回原型&lt;/button&gt;`,true)}
 document.addEventListener(&#x27;keydown&#x27;,e=&gt;{const active=!$(&#x27;confirm-modal&#x27;).hidden?$(&#x27;confirm-modal&#x27;):!$(&#x27;modal&#x27;).hidden?$(&#x27;modal&#x27;):null;if(!active)return;if(e.key===&#x27;Escape&#x27;){if(active.id===&#x27;confirm-modal&#x27;)cancelConfirm();else closeModal();return}if(e.key===&#x27;Tab&#x27;){const els=[...active.querySelectorAll(&#x27;button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)&#x27;)].filter(n=&gt;n.offsetParent!==null);const first=els[0],last=els.at(-1);if(e.shiftKey&amp;&amp;document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&amp;&amp;document.activeElement===last){e.preventDefault();first.focus()}}});
 const sites=Array.from({length:10},(_,i)=&gt;({id:String(762+i),name:&#x27;巴西站点&#x27;+(i+1),holder:i&lt;5?&#x27;演示厅主A&#x27;:&#x27;演示厅主B&#x27;,currency:&#x27;BRL&#x27;,status:&#x27;on&#x27;}));
 let grants=platforms.flatMap(p=&gt;sites.slice(0,p.code.startsWith(&#x27;yopay&#x27;)?10:p.code.startsWith(&#x27;pay4z&#x27;)?(p.type===&#x27;pay&#x27;?5:2):0).map(s=&gt;({platformId:p.id,siteId:s.id,status:&#x27;on&#x27;,createdAt:&#x27;2026-12-07 09:00:00&#x27;,updatedAt:&#x27;2026-12-07 09:00:00&#x27;,operator:&#x27;总控演示管理员&#x27;,version:1})));
@@ -301,7 +228,7 @@ restoreFilters();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 "></iframe>
 <iframe id="surface-site" title="站点后台：支付与代付商户管理" hidden srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;DD.GG · 商户管理 · 需求原型 V1.4&lt;/title&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;DD.GG · 商户管理 · 需求原型 V1.5&lt;/title&gt;
 &lt;style&gt;
 :root{--blue:#2985ef;--nav:#061927;--active:#1d56a3;--line:#e9eaed;--muted:#85909e;--ink:#303741}[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#eef0f5;font:14px/1.5 -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;background:white;border:1px solid #dcdfe5;border-radius:3px;padding:8px 16px;color:inherit}button:hover{border-color:var(--blue);color:var(--blue)}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{color:white;background:#1874da}.danger{color:#f0525e}.small{padding:4px 10px;font-size:13px}.link{color:var(--blue);border:0;background:none;padding:3px 7px}.sidebar{width:214px;position:fixed;inset:0 auto 0 0;background:var(--nav);color:#a9b6c4;overflow:auto}.brand{height:64px;display:flex;align-items:center;gap:10px;padding:0 23px;font-weight:750;font-size:22px;color:white}.brand b{background:linear-gradient(135deg,#deb654,#72500d);font-size:14px;border:1px solid #d6b565;border-radius:7px;width:33px;height:33px;display:grid;place-items:center;color:#fff5cf}.navrow{padding:16px 22px}.navrow span{float:right}.navtitle{color:white}.sub{padding:13px 0 13px 42px;background:#102231;font-size:14px}.sub.on{background:var(--active);color:white;border-left:3px solid #5ba6ff;padding-left:39px}.sub small{color:#89beff;margin-left:8px}main{margin-left:214px}.top{height:60px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line)}.breadcrumb{color:#7b8590}.breadcrumb strong{color:#424b58;font-weight:500}.account{display:flex;align-items:center;gap:20px;font-size:13px}.worktabs{height:38px;background:white;border-bottom:1px solid #d9dce1;display:flex;align-items:end;padding-left:9px;gap:5px}.worktabs span{border:1px solid var(--line);padding:6px 14px;background:#fff}.worktabs .selected{background:var(--active);color:white;border-color:var(--active)}.workspace{padding:18px}.reviewbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:#778292;font-size:13px}.reviewbar b{color:#476585}.reviewbar .right{margin-left:auto;display:flex;gap:8px}.card{background:white;padding:20px;min-height:650px}.tabs{display:flex;border-bottom:1px solid var(--line);gap:3px;margin-bottom:22px}.tab{border:1px solid var(--line);background:#fafafa;padding:12px 22px;border-bottom:0;border-radius:0}.tab.active{background:white;color:var(--blue);font-weight:600;position:relative}.tab.active:after{content:&quot;&quot;;position:absolute;bottom:-1px;left:0;right:0;height:2px;background:white}.context{color:#718093;margin:0 0 17px;font-size:13px}.context strong{color:#495768;font-weight:500}.filters{display:flex;align-items:end;gap:13px;flex-wrap:wrap;padding-bottom:25px}.filters label{display:grid;gap:6px;color:#6b7480;font-size:13px}.filters input{width:220px}.filters select{min-width:175px}input,select,textarea{border:1px solid #d7dce2;background:white;border-radius:3px;padding:9px 11px;color:#303741;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 2px #2985ef12}input:disabled,select:disabled{background:#f5f6f8;color:#8994a0}.filteractions{margin-left:auto;display:flex;gap:8px}.toolbar{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}.caution{color:#d98b29;font-size:13px}.tools{display:flex;gap:8px;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;white-space:nowrap}th{background:#f8f9fb;font-weight:600;font-size:13px;color:#4f5b6b}th,td{padding:16px 15px;border-bottom:1px solid var(--line);text-align:center}td{height:62px}tbody tr:nth-child(even){background:#fafbfc}tbody tr:hover{background:#f1f7ff}td.name{text-align:left;color:#3381d8;font-weight:500;max-width:230px;overflow:hidden;text-overflow:ellipsis}td.remark{max-width:180px;overflow:hidden;text-overflow:ellipsis;color:#7b8590}.switch{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:20px;background:#b9bdc4;color:white;padding:3px 5px 3px 10px;font-size:12px}.switch:after{content:&quot;&quot;;width:16px;height:16px;border-radius:50%;background:white}.switch.enabled{background:var(--blue)}.switch:hover{color:white;filter:brightness(.95)}.footer{display:flex;justify-content:end;align-items:center;gap:9px;margin-top:18px;font-size:13px}.footer select{padding:6px}.page{background:var(--active);color:white;border:0;padding:5px 11px}.empty{padding:70px!important;color:#8993a2}.footnote{font-size:12px;color:#97a0ac;margin-top:17px}.overlay{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:20;padding:22px}.overlay[hidden]{display:none}.dialog{width:700px;max-width:100%;max-height:92vh;background:white;border-radius:6px;box-shadow:0 20px 70px #0003;display:flex;flex-direction:column}.dialog.wide{width:1100px}.dialoghead{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.dialoghead h2{margin:0;font-size:18px;font-weight:600}.x{font-size:22px;border:0;padding:0 4px;color:#89929d}.dialogbody{overflow:auto;padding:20px 27px}.dialogfoot{padding:15px 24px;display:flex;justify-content:end;gap:10px;border-top:1px solid var(--line)}.formrow{display:grid;grid-template-columns:110px 1fr;gap:16px;margin-bottom:18px;align-items:start}.formrow&gt;label{text-align:right;padding-top:10px}.required:before{content:&quot;* &quot;;color:#f0525e}.formrow input,.formrow textarea,.formrow select{width:100%}.formrow textarea{min-height:74px;resize:vertical}.hint{font-size:12px;color:#8a95a1;margin-top:5px;white-space:normal}.formsection{color:#536778;font-size:13px;font-weight:600;background:#f6f8fb;padding:9px 13px;margin:4px 0 18px}.infobox{background:#f1f7ff;border:1px solid #deebff;border-radius:3px;padding:12px 15px;color:#537299;font-size:13px;margin-bottom:20px}.warnbox{background:#fff8ed;border:1px solid #f4dfba;color:#9b712e;padding:12px 15px;border-radius:3px;margin:15px 0}.error{background:#fff2f3;color:#cc3b4a;padding:10px 14px;margin:0 0 15px;border-radius:3px}.error:empty{display:none}.bad{border-color:#ed6674!important}.credentialstate{background:#f6f8fa;padding:10px;border:1px solid #e5e9ef;display:flex;align-items:center;justify-content:space-between;color:#7a8798}.radio{display:flex;gap:22px;padding-top:8px}.radio label{display:flex;align-items:center;gap:7px}.radio input{width:auto}.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #dbe9d6;color:#518441;padding:12px 26px;box-shadow:0 5px 25px #0001;z-index:60;border-radius:4px}.toast[hidden]{display:none}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8f9fb;padding:16px}.summary div{color:#808a96}.summary b{color:#3e4b5a;margin-left:10px}.doc{font-size:14px;line-height:1.85;white-space:normal}.doc h1{font-size:25px}.doc h2{font-size:20px;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid #e6eaf0}.doc h3{font-size:16px}.doc table{white-space:normal;font-size:13px}.doc td,.doc th{text-align:left;height:auto;padding:10px;white-space:normal}.doc p{margin:10px 0}.doc li{margin:6px 0}.doc pre{white-space:pre-wrap}.tag{background:#eaf3ff;border:1px solid #c9def9;color:#397ccf;padding:2px 8px;border-radius:3px;font-size:12px}.logtable td{white-space:normal;text-align:left;font-size:13px}.hidden{display:none}@media(max-width:1000px){.sidebar{width:178px}main{margin-left:178px}.card{padding:14px}.account&gt;span:first-child{display:none}.filteractions{margin-left:0}.workspace{padding:12px}.reviewbar{flex-wrap:wrap}}@media(max-width:680px){.sidebar{display:none}main{margin:0}.top{padding:12px;height:auto}.account{display:none}.formrow{grid-template-columns:1fr;gap:4px}.formrow&gt;label{text-align:left}.reviewbar .right{margin:0}.overlay{padding:10px}.dialogbody{padding:16px}.filters input,.filters select{width:100%;min-width:0}.filters label{width:100%}.toolbar{gap:15px;align-items:start}.tools{flex-wrap:wrap}.tabs .tab{padding:10px 14px}.summary{grid-template-columns:1fr}}@media print{.sidebar,.top,.worktabs,.workspace,.dialoghead,.dialogfoot{display:none}.overlay{position:static;display:block;background:white;padding:0}.dialog,.dialog.wide{display:block;max-height:none;width:auto;box-shadow:none}.dialogbody{overflow:visible;padding:0}.doc{font-size:11px}.doc h2{break-after:avoid}.doc tr{break-inside:avoid}}
 .navbutton{display:block;width:100%;text-align:left;border:0;border-radius:0;color:inherit;cursor:pointer}.navbutton:hover{color:white;background:#19344b}.navbutton.on:hover{background:var(--active)}.worktabs button{padding:6px 14px;border:1px solid var(--line);border-radius:0;background:white}.worktabs button.selected{background:var(--active);color:white;border-color:var(--active)}
@@ -309,194 +236,161 @@ restoreFilters();
 .filters{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:0 0 12px}.filters&gt;label{display:flex;align-items:center;gap:12px;white-space:nowrap;color:#303741;font-size:14px}.filters select{width:176px;min-width:150px;height:34px;padding:5px 12px;border-color:#dedfe4;border-radius:5px}.filter-status{display:flex;align-items:center;gap:14px;white-space:nowrap}.filter-status label{display:flex;align-items:center;gap:6px;color:#303741;font-size:14px}.filters input[type=radio]{appearance:none;width:16px;height:16px;margin:0;padding:0;border:1px solid #dcdfe6;border-radius:50%;box-shadow:none;cursor:pointer}.filters input[type=radio]:checked{border:5px solid #0862c2;background:white}.filteractions{margin-left:0;gap:9px}.filteractions button{height:34px;padding:5px 16px;border-radius:5px}.filteractions .primary,.toolbar .primary{background:#0862c2;border-color:#0862c2}.toolbar{margin:2px 0 7px;min-height:37px}.caution{color:#ff4949;font-weight:600}.toolbar .primary{padding:6px 15px}.merchant-table{table-layout:fixed;width:100%;min-width:850px}.merchant-table th,.merchant-table td{border-right:1px solid #f0f0f0;border-bottom:1px solid #eee;text-align:center;padding:10px 12px;font-size:14px;color:#303741;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.merchant-table th{height:46px;background:#fafafa;font-weight:600}.merchant-table td{height:49px}.merchant-table th:last-child,.merchant-table td:last-child{width:128px;border-right:0}.merchant-table td.name{color:#303741;font-weight:400;text-align:center}.merchant-table td.remark{color:#303741}.merchant-table tbody tr:nth-child(even){background:#fafafa}.merchant-table tbody tr:hover{background:#f5f7fa}.merchant-table .switch{background:#bfbfbf;padding:2px 4px 2px 9px;gap:5px;height:22px;font-size:12px;font-weight:400}.merchant-table .switch.enabled{background:#0862c2}.merchant-table .switch:after{width:17px;height:17px}.merchant-table .switch:not(.enabled){flex-direction:row-reverse;padding:2px 9px 2px 4px}.icon-button{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;border:0;background:none;padding:4px 8px;color:#4090e7}.icon-button.danger{color:#ff7077}.icon-button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.op-divider{display:inline-block;height:12px;vertical-align:middle;border-left:1px solid #eee}.footer{justify-content:flex-start;gap:5px;margin-top:9px}.footer .page{background:white;color:#0862c2;border:1px solid #438cff;border-radius:4px;padding:1px 7px}.footer select{padding:3px 7px;border-radius:4px}.footer .small{padding:3px 7px}.tablewrap:has(.merchant-table){border-color:#f0f0f0}@media(min-width:1500px){.filters&gt;label select{width:176px}.filters{flex-wrap:nowrap}}@media(max-width:680px){.filters&gt;label{width:auto}.filters .filter-status label{width:auto}}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;aside class=&quot;sidebar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;&lt;b&gt;DD&lt;/b&gt;DD.GG&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;◴　平台概况&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;⚙　系统管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;♧　商户游戏管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;♙　会员管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;▣　商户财务管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;▤　报表查询&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;♧　代理中心(无限极差)&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow navtitle&quot;&gt;▣　商户财务配置&lt;span&gt;⌃&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;支付管理&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;支付方式管理&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;支付方式排序&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;充提返现设置&lt;/div&gt;&lt;div class=&quot;sub&quot;&gt;代付渠道管理&lt;/div&gt;&lt;button id=&quot;nav-pay&quot; class=&quot;sub navbutton on&quot; onclick=&quot;switchTab(&#x27;pay&#x27;)&quot;&gt;支付商户管理&lt;/button&gt;&lt;button id=&quot;nav-out&quot; class=&quot;sub navbutton&quot; onclick=&quot;switchTab(&#x27;out&#x27;)&quot;&gt;代付商户管理&lt;/button&gt;&lt;div class=&quot;sub&quot;&gt;提现管理&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;✉　消息管理&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;♧　福利中心&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;navrow&quot;&gt;⚙　运营相关&lt;span&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;/aside&gt;
-&lt;main&gt;&lt;header class=&quot;top&quot;&gt;&lt;div class=&quot;breadcrumb&quot;&gt;☰　商户财务配置　/　&lt;strong id=&quot;current-page&quot;&gt;支付商户管理&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;account&quot;&gt;&lt;span&gt;🇧🇷　巴西雷亚尔　BRL&lt;br&gt;&lt;small&gt;巴西时间 UTC−3&lt;/small&gt;&lt;/span&gt;&lt;span&gt;测试站点　·　产品演示&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;&lt;div class=&quot;worktabs&quot;&gt;&lt;span&gt;支付管理&lt;/span&gt;&lt;button id=&quot;tab-pay&quot; class=&quot;selected&quot; onclick=&quot;switchTab(&#x27;pay&#x27;)&quot;&gt;支付商户管理&lt;/button&gt;&lt;button id=&quot;tab-out&quot; onclick=&quot;switchTab(&#x27;out&#x27;)&quot;&gt;代付商户管理&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;workspace&quot;&gt;&lt;div class=&quot;reviewbar&quot;&gt;&lt;b&gt;需求原型 V1.4&lt;/b&gt;&lt;span&gt;DD.GG 站点后台 · 商户财务配置&lt;/span&gt;&lt;div class=&quot;right&quot;&gt;&lt;button class=&quot;small&quot; onclick=&quot;showLogs()&quot;&gt;操作记录&lt;/button&gt;&lt;button class=&quot;small&quot; onclick=&quot;showDoc()&quot;&gt;开发说明&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;section class=&quot;card&quot;&gt;&lt;form class=&quot;filters&quot; id=&quot;filters&quot;&gt;&lt;label for=&quot;region&quot;&gt;地区：&lt;select id=&quot;region&quot; onchange=&quot;regionChanged()&quot;&gt;&lt;option value=&quot;BR&quot;&gt;巴西&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label for=&quot;merchant&quot;&gt;商户：&lt;select id=&quot;merchant&quot;&gt;&lt;option value=&quot;762&quot;&gt;762&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label for=&quot;platform&quot;&gt;&lt;span id=&quot;platform-label&quot;&gt;支付平台：&lt;/span&gt;&lt;select id=&quot;platform&quot;&gt;&lt;option value=&quot;&quot;&gt;全部&lt;/option&gt;&lt;option&gt;69pay&lt;/option&gt;&lt;option&gt;PAY4Z&lt;/option&gt;&lt;option&gt;Yopay&lt;/option&gt;&lt;option&gt;演示平台-RSA&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;div class=&quot;filter-status&quot; role=&quot;group&quot; aria-label=&quot;商户状态&quot;&gt;&lt;span&gt;商户状态：&lt;/span&gt;&lt;label&gt;&lt;input id=&quot;status-on&quot; type=&quot;radio&quot; name=&quot;filter-status&quot; value=&quot;on&quot;&gt;启用&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;status-off&quot; type=&quot;radio&quot; name=&quot;filter-status&quot; value=&quot;off&quot;&gt;禁用&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;status-all&quot; type=&quot;radio&quot; name=&quot;filter-status&quot; value=&quot;&quot; checked&gt;全部&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;filteractions&quot;&gt;&lt;button type=&quot;button&quot; onclick=&quot;resetFilters()&quot;&gt;重置&lt;/button&gt;&lt;button class=&quot;primary&quot; type=&quot;submit&quot;&gt;查询&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&lt;div class=&quot;toolbar&quot;&gt;&lt;span class=&quot;caution&quot;&gt;请谨慎添加商户&lt;/span&gt;&lt;div class=&quot;tools&quot;&gt;&lt;button id=&quot;add&quot; class=&quot;primary&quot; onclick=&quot;openEdit()&quot;&gt;新增支付商户&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table class=&quot;merchant-table&quot;&gt;&lt;thead id=&quot;thead&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;footer&quot;&gt;&lt;span id=&quot;total&quot;&gt;&lt;/span&gt;&lt;button class=&quot;small&quot; id=&quot;prev&quot; onclick=&quot;movePage(-1)&quot;&gt;上一页&lt;/button&gt;&lt;span id=&quot;page&quot; class=&quot;page&quot;&gt;1&lt;/span&gt;&lt;button class=&quot;small&quot; id=&quot;next&quot; onclick=&quot;movePage(1)&quot;&gt;下一页&lt;/button&gt;&lt;select id=&quot;size&quot; aria-label=&quot;每页条数&quot; onchange=&quot;setSize()&quot;&gt;&lt;option value=&quot;50&quot;&gt;50 条/页&lt;/option&gt;&lt;option value=&quot;100&quot;&gt;100 条/页&lt;/option&gt;&lt;option value=&quot;200&quot;&gt;200 条/页&lt;/option&gt;&lt;option value=&quot;500&quot;&gt;500 条/页&lt;/option&gt;&lt;option value=&quot;1000&quot;&gt;1000 条/页&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;footnote&quot;&gt;交互演示使用模拟数据；保存与启停仅在当前页面生效。刷新页面恢复初始记录。&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;/main&gt;
+&lt;main&gt;&lt;header class=&quot;top&quot;&gt;&lt;div class=&quot;breadcrumb&quot;&gt;☰　商户财务配置　/　&lt;strong id=&quot;current-page&quot;&gt;支付商户管理&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;account&quot;&gt;&lt;span&gt;🇧🇷　巴西雷亚尔　BRL&lt;br&gt;&lt;small&gt;巴西时间 UTC−3&lt;/small&gt;&lt;/span&gt;&lt;span&gt;测试站点　·　产品演示&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;&lt;div class=&quot;worktabs&quot;&gt;&lt;span&gt;支付管理&lt;/span&gt;&lt;button id=&quot;tab-pay&quot; class=&quot;selected&quot; onclick=&quot;switchTab(&#x27;pay&#x27;)&quot;&gt;支付商户管理&lt;/button&gt;&lt;button id=&quot;tab-out&quot; onclick=&quot;switchTab(&#x27;out&#x27;)&quot;&gt;代付商户管理&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;workspace&quot;&gt;&lt;div class=&quot;reviewbar&quot;&gt;&lt;b&gt;需求原型 V1.5&lt;/b&gt;&lt;span&gt;DD.GG 站点后台 · 商户财务配置&lt;/span&gt;&lt;div class=&quot;right&quot;&gt;&lt;button class=&quot;small&quot; onclick=&quot;showLogs()&quot;&gt;操作记录&lt;/button&gt;&lt;button class=&quot;small&quot; onclick=&quot;showDoc()&quot;&gt;原型说明&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;section class=&quot;card&quot;&gt;&lt;form class=&quot;filters&quot; id=&quot;filters&quot;&gt;&lt;label for=&quot;region&quot;&gt;地区：&lt;select id=&quot;region&quot; onchange=&quot;regionChanged()&quot;&gt;&lt;option value=&quot;BR&quot;&gt;巴西&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label for=&quot;merchant&quot;&gt;商户：&lt;select id=&quot;merchant&quot;&gt;&lt;option value=&quot;762&quot;&gt;762&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label for=&quot;platform&quot;&gt;&lt;span id=&quot;platform-label&quot;&gt;支付平台：&lt;/span&gt;&lt;select id=&quot;platform&quot;&gt;&lt;option value=&quot;&quot;&gt;全部&lt;/option&gt;&lt;option&gt;69pay&lt;/option&gt;&lt;option&gt;PAY4Z&lt;/option&gt;&lt;option&gt;Yopay&lt;/option&gt;&lt;option&gt;演示平台-RSA&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;div class=&quot;filter-status&quot; role=&quot;group&quot; aria-label=&quot;商户状态&quot;&gt;&lt;span&gt;商户状态：&lt;/span&gt;&lt;label&gt;&lt;input id=&quot;status-on&quot; type=&quot;radio&quot; name=&quot;filter-status&quot; value=&quot;on&quot;&gt;启用&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;status-off&quot; type=&quot;radio&quot; name=&quot;filter-status&quot; value=&quot;off&quot;&gt;禁用&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;status-all&quot; type=&quot;radio&quot; name=&quot;filter-status&quot; value=&quot;&quot; checked&gt;全部&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;filteractions&quot;&gt;&lt;button type=&quot;button&quot; onclick=&quot;resetFilters()&quot;&gt;重置&lt;/button&gt;&lt;button class=&quot;primary&quot; type=&quot;submit&quot;&gt;查询&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&lt;div class=&quot;toolbar&quot;&gt;&lt;span class=&quot;caution&quot;&gt;请谨慎添加商户&lt;/span&gt;&lt;div class=&quot;tools&quot;&gt;&lt;button id=&quot;add&quot; class=&quot;primary&quot; onclick=&quot;openEdit()&quot;&gt;新增支付商户&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table class=&quot;merchant-table&quot;&gt;&lt;thead id=&quot;thead&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;footer&quot;&gt;&lt;span id=&quot;total&quot;&gt;&lt;/span&gt;&lt;button class=&quot;small&quot; id=&quot;prev&quot; onclick=&quot;movePage(-1)&quot;&gt;上一页&lt;/button&gt;&lt;span id=&quot;page&quot; class=&quot;page&quot;&gt;1&lt;/span&gt;&lt;button class=&quot;small&quot; id=&quot;next&quot; onclick=&quot;movePage(1)&quot;&gt;下一页&lt;/button&gt;&lt;select id=&quot;size&quot; aria-label=&quot;每页条数&quot; onchange=&quot;setSize()&quot;&gt;&lt;option value=&quot;50&quot;&gt;50 条/页&lt;/option&gt;&lt;option value=&quot;100&quot;&gt;100 条/页&lt;/option&gt;&lt;option value=&quot;200&quot;&gt;200 条/页&lt;/option&gt;&lt;option value=&quot;500&quot;&gt;500 条/页&lt;/option&gt;&lt;option value=&quot;1000&quot;&gt;1000 条/页&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;footnote&quot;&gt;交互演示使用模拟数据；保存与启停仅在当前页面生效。刷新页面恢复初始记录。&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;/main&gt;
 &lt;div id=&quot;modal&quot; class=&quot;overlay&quot; hidden&gt;&lt;section class=&quot;dialog&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;modal-title&quot;&gt;&lt;div class=&quot;dialoghead&quot;&gt;&lt;h2 id=&quot;modal-title&quot;&gt;&lt;/h2&gt;&lt;button class=&quot;x&quot; aria-label=&quot;关闭弹窗&quot; onclick=&quot;closeModal()&quot;&gt;×&lt;/button&gt;&lt;/div&gt;&lt;div id=&quot;modal-body&quot; class=&quot;dialogbody&quot;&gt;&lt;/div&gt;&lt;div id=&quot;modal-foot&quot; class=&quot;dialogfoot&quot;&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;toast&quot; id=&quot;toast&quot; hidden&gt;&lt;/div&gt;
-&lt;script id=&quot;requirements&quot; type=&quot;text/plain&quot;&gt;# DD.GG 商户财务配置 · 商户管理
+&lt;script id=&quot;requirements&quot; type=&quot;text/plain&quot;&gt;# DD.GG 站点 · 支付与代付商户管理原型说明
 
-版本：V1.4｜日期：2026-12-07｜交付：单文件HTML，内含交互原型、字段规则、接口契约、验收清单
+版本：V1.5｜更新日期：2026-12-08｜说明范围：业务关系、页面展示、操作规则与验收结果
 
-## 1. 目标与范围
+## 1. 要做什么
 
-在 DD.GG 后台“商户财务配置”下直接设置“支付商户管理”和“代付商户管理”两个同级菜单；不增加“商户管理”聚合入口，不设置页内双页签，分别维护用于充值代收、提现代付的三方商户账户及接入参数。同一平台的支付与代付账户独立创建、独立授权、独立启停，允许使用相同的三方商户号，不自动复制凭据。
+在“商户财务配置”下直接设置“支付商户管理”“代付商户管理”两个同级菜单，分别管理充值代收、提现出款的三方商户账户。站点运营在总控已开放的平台范围内，新增账户、维护商户参数、启停或删除符合条件的账户。
 
-本次交付为开发需求原型，不连接支付服务。原型中所有账户、商户号、关联数量、操作记录均为模拟数据，不包含实际密钥。点击原型中的保存、启停和删除只影响当前浏览器演示数据。
+页面不增加“商户管理”聚合入口或内容区双页签；保留后台顶部全局工作页签。现有用于通道配置的“代付商户管理”入口更名为“代付渠道管理”，保留原有通道能力及已有入口访问；账户页面统一使用“代付商户管理”，避免同名入口指向不同对象。
 
-## 2. 页面展示与开发要求
+本期不调整费率、限额、通道排序、支付成功率、自动出款审核或玩家余额规则。说明明确业务结果；接口、数据库、存储、并发控制等具体实现由开发确定。
 
-按以下要求实现页面，字段校验、交互规则和接口要求见后续章节。
+## 2. 业务对象与关系
 
-| 页面或区域 | 原型展示内容 | 开发实现要求 |
-|---|---|---|
-| 菜单导航 | “商户财务配置”下设置“支付商户管理”“代付商户管理”两个同级菜单 | 点击菜单进入对应页面，侧栏选中状态、面包屑和全局工作页签同步；内容区不设置双页签 |
-| 支付商户搜索区 | 地区下拉、商户下拉、支付平台下拉、商户状态单选、重置及查询按钮 | 按此顺序横向排列；状态选项为启用、禁用、全部，默认全部；按授权范围加载地区和商户候选 |
-| 代付商户搜索区 | 地区下拉、商户下拉、所属平台下拉、商户状态单选、重置及查询按钮 | 查询与重置规则同支付商户；平台候选限定为支持代付的已接入平台 |
-| 支付商户列表 | 商户ID、商户名称、所属支付平台、创建时间、状态、备注、操作 | 按此顺序展示；文字居中；状态使用开启/关闭开关；操作使用蓝色编辑及红色删除图标 |
-| 代付商户列表 | 商户ID、商户名称、所属平台、创建时间、状态、操作 | 按此顺序展示；备注在编辑弹窗中维护；列表排版、状态开关及操作图标规则同支付商户 |
-| 新增商户弹窗 | 地区、所属站点、商户名称、支付/代付平台、商户号、接入参数、商户状态、备注 | 站点端自动填充归属；按平台模板展示接入参数并校验必填项；状态默认启用；备注使用多行文本，最多500字 |
-| 编辑商户弹窗 | 商户名称、支付/代付平台、商户号、接入参数、商户状态、备注；不展示地区与所属站点 | 保留原记录归属；所属平台不可修改；已配置凭据只显示配置状态，主动更换时才录入新值；商户号按关联状态限制编辑 |
-| 列表工具与分页 | 左上红色提示“请谨慎添加商户”，右上新增按钮；左下显示总条数、页码、每页条数 | 查询与分页使用同一组筛选条件；新增、编辑、启停、删除成功后更新列表；失败保留原状态并提示原因 |
-| 现有通道入口 | 通道配置使用“代付渠道管理”菜单名称，商户账户配置使用“代付商户管理” | 保留原通道数据、能力、权限和路由；商户账户页使用独立路由及权限，避免同名菜单指向不同对象 |
-| 整体界面 | 深色侧栏、蓝色选中态、白色内容卡片、顶部全局工作页签 | 使用DD.GG后台现有组件，按本原型的字段、顺序、控件和操作位置实现 |
-
-接入参数由平台字段模板定义，包括公钥、密钥、MD5密钥、APPID等。原型中的“演示平台-RSA”用于展示动态字段，开发需接入实际平台模板；启停、删除、权限及日志按后续章节执行。
-
-## 3. 导航、对象与关联
-
-- 菜单结构：商户财务配置 → 支付商户管理；商户财务配置 → 代付商户管理。两项与支付管理、渠道管理同级，点击后直接进入对应页面。
-- 页面顶部保留 DD.GG 的全局工作页签，用于已打开页面之间切换；内容区不再设置支付/代付双页签。侧栏选中项、面包屑和全局工作页签必须同步。原型默认展示支付商户管理。
-- 现有名为“代付商户管理”的通道配置页更名为“代付渠道管理”，继续保留通道能力、数据、权限与旧路由；旧路由打开时显示新的渠道名称。账户配置统一进入同级“代付商户管理”页面，绑定新商户账户路由及权限。不得同时存在两处同名代付商户入口。
-- 搜索区依次展示地区下拉、商户下拉、平台下拉、商户状态单选，以及重置、查询按钮。地区和商户不改成只读上下文，不增加名称/ID搜索。候选数据依登录账号权限返回，仅能选择授权范围内地区与商户。原型采用演示默认值“巴西 / 762”，作为演示筛选数据，不代表DD.GG真实站点ID。
-- 搜索字段名称和布局在站点端、总控端保持一致，候选范围按权限变化；不为总控另设不同搜索结构。地区变更时重新加载对应商户候选并清除失效选择。新增归属规则不因搜索区样式变化而扩大权限。
-- 搜索项“商户”表示所属站点的商户标识；“商户名称”指三方账户别名；“商户ID”是本系统记录ID；“商户号”是三方分配的接入标识，四者不可混用。
-- 关联层级：已接入平台定义 → 站点商户账户 → 支付/代付通道。一个账户可绑定多个同类型通道；一个通道只绑定一个商户账户。
-- 平台列表使用已有接入平台注册信息，按 PAYIN/PAYOUT 能力过滤，不能将现有某个商户账户直接当作平台定义。技术需核对现有表结构，完成平台定义与账户配置映射。
-- 本期不调整费率、限额、通道排序、支付成功率统计、自动出款审核或玩家余额规则。
-
-## 4. 列表与筛选
-
-| 元素 | 规则 |
+| 对象/名称 | 含义与关系 |
 |---|---|
-| 地区 | 下拉选择，默认巴西，候选为账号授权地区；位于搜索区第一项 |
-| 商户 | 下拉选择，跟随地区显示授权商户；原型默认762；显示商户标识，不改名为所属站点 |
-| 支付平台 / 所属平台 | 支付页标签“支付平台”，代付页标签“所属平台”；下拉单选，默认“全部”，按当前业务类型返回平台候选 |
-| 商户状态 | 单选按钮按“启用、禁用、全部”顺序横排，默认选中“全部”；不改成下拉框 |
-| 查询 | 点击或回车生效；筛选为AND，回到第1页；显示加载状态 |
-| 重置 | 恢复初始授权地区及商户（原型巴西/762），平台=全部、状态=全部，回到第1页并重新查询 |
-| 切换菜单/全局工作页签 | 两类数据严格隔离，各自保留当前筛选；首次进入使用默认条件 |
-| 列表排序 | 创建时间倒序，时间相同按内部ID倒序；不以第三方商户号排序 |
-| 分页 | 默认50条，支持50/100/200/500/1000；按用户、页面保存每页条数；切换条数回第1页 |
-| 空/失败状态 | 无匹配结果显示“暂无符合条件的商户”；请求失败显示重试入口，不用空列表掩盖错误 |
-| 文本显示 | 商户名称为普通深色文字，居中显示，不加蓝色链接或加粗；备注为空时留空。长文本省略并可查看完整内容；按纯文本渲染 |
-| 时间 | 存储UTC；展示巴西站配置时区 America/Sao_Paulo，页面标明“巴西时间 UTC−3”，精确到秒 |
+| 支付/代付平台 | 已由开发接入的三方服务；同一服务商的支付和代付分别管理 |
+| 搜索项“商户” | 站点主体的商户标识，例如762，不是三方商户号 |
+| 商户ID | 本系统内某条商户账户记录的编号 |
+| 商户名称 | 运营给该账户设置的名称，用于识别账户 |
+| 商户号 | 三方平台分配的接入标识，保留前导0和大小写 |
+| 站点授权 | 总控授予本站使用指定平台的资格；不自动创建商户账户或开启通道 |
+| 商户账户与通道 | 账户归属于一个站点及一种业务类型；一个账户可关联多个同类型通道，一个通道只关联一个账户 |
 
-支付列表字段顺序：商户ID、商户名称、所属支付平台、创建时间、状态、备注、操作。
+关系为：平台完成接入 → 总控向站点授权 → 站点配置商户账户 → 通道关联账户 → 满足全部条件后承接业务。支付与代付账户、授权和启停分别维护，可使用相同三方商户号，但不会自动复制账户或凭据。
 
-代付列表字段顺序：商户ID、商户名称、所属平台、创建时间、状态、操作。
+## 3. 页面展示与查询
 
-列表布局：表头、数据居中，浅灰表头与隔行底色，细线分隔；操作列固定窄宽，其余列均匀分配。状态开关显示“开启/关闭”（蓝色/灰色），筛选仍使用“启用/禁用”。编辑为蓝色编辑图标，删除为红色删除图标，鼠标悬停显示名称。上方提示为红色“请谨慎添加商户”，右侧显示新增按钮；不增加列表刷新按钮。总条数、页码、每页条数在左下角，单页不显示前后翻页按钮。
+| 区域 | 展示要求 |
+|---|---|
+| 支付搜索 | 地区下拉、商户下拉、支付平台下拉、商户状态单选、重置、查询，按此顺序排列 |
+| 代付搜索 | 地区下拉、商户下拉、所属平台下拉、商户状态单选、重置、查询，按此顺序排列 |
+| 状态选项 | 启用、禁用、全部，横向单选，默认全部；不改为下拉框 |
+| 支付列表 | 商户ID、商户名称、所属支付平台、创建时间、状态、备注、操作 |
+| 代付列表 | 商户ID、商户名称、所属平台、创建时间、状态、操作；备注在编辑弹窗维护 |
+| 列表样式 | 字段顺序固定、文字居中，浅灰表头、隔行底色、细线分隔；名称为普通深色文字，不做蓝色链接或加粗 |
+| 列表工具 | 左上红字“请谨慎添加商户”，右上新增支付/代付商户按钮，不增加列表刷新按钮 |
+| 状态/操作 | 蓝色开启、灰色关闭开关；编辑蓝色图标，删除红色图标，悬停显示名称 |
+| 分页 | 左下显示总条数、页码和每页条数；默认50，可选50/100/200/500/1000，记住个人设置；单页不显示前后翻页按钮 |
+| 时间/文本 | 巴西时间UTC−3，精确到秒；备注为空留空，长文本省略并可查看全文 |
+| 原型说明 | 右上角按钮，在当前原型中查看说明，关闭后返回原页面 |
 
-操作区：编辑、删除图标。状态列可点击切换；所有状态改变均二次确认。列表不返回公钥、密钥、MD5密钥等原文。操作记录为本次补充入口，受独立权限控制。
+地区与商户为可选择的筛选项，候选限定在账号可访问范围。地区变更后显示该地区的商户，并清除失效选择；不增加名称/ID搜索，也不改为只读地区与站点文字。原型默认“巴西 / 762”为演示数据，不代表实际站点编号。
 
-## 5. 新增/编辑字段
+平台筛选默认全部，按当前业务类型显示，用于查询历史账户；已禁用平台仍可用于筛选。新增表单的平台候选另受总控授权及可用条件限制，不能与历史查询范围混淆。
 
-| 字段 | 必填/长度 | 新增 | 编辑与校验 |
-|---|---|---|---|
-| 商户类型 | 必填，PAYIN/PAYOUT | 由当前商户页面决定，不可改 | 只读，不能将代收改为代付 |
-| 地区、所属站点 | 归属数据必填 | 站点端自动填充 | 编辑弹窗不展示这两项；后台保留原记录归属，服务端按登录数据范围校验，不因隐藏字段清空或修改归属 |
-| 商户名称 | 必填，1–64字 | 输入 | 去首尾空格；同站点同类型名称大小写不敏感去重，不允许全空白 |
-| 所属平台 | 必填 | 可搜索单选，仅已接入且允许新建的平台 | 不可改；需换平台时新建商户 |
-| 商户号 | 必填，1–128字符 | 文本，不转换为数字，保留前导0和大小写 | 同站点+类型+平台+商户号精确去重；仅禁用、无通道绑定、无未终态订单时可修改 |
-| 公钥 | 按平台模板 | 多行文本 | 格式、长度、PEM等由平台模板定义，不能统一强制所有平台必填 |
-| 密钥 | 按平台模板 | 隐私输入，支持多行 | 不将“密钥”一律解释为RSA私钥，含义由适配器定义 |
-| MD5密钥 | 按平台模板 | 隐私输入 | 指第三方使用的签名密钥，不能简单按32位MD5摘要校验 |
-| APPID | 按平台模板，最长128字符 | 文本 | 保留字符串格式和前导0 |
-| 商户状态 | 必填 | 默认启用 | 启停规则与列表切换一致；禁止绕过二次确认 |
-| 备注 | 非必填，0–500字 | 多行文本 | 纯文本，不接受HTML；代付列表不展示但编辑可查看 |
+点击查询或按回车生效，各条件同时满足才显示，回到第1页；选条件未查询时不刷新。重置恢复初始授权地区、商户，平台与状态恢复全部并重新查询。两类页面分别保留筛选和分页，首次进入采用默认值。站点账户查询与总控平台查询各有既定条件，不互相替换。
 
-凭据字段模板至少包含 key、label、required、secret、multiline、maxLength、formatRule、helpText、schemaVersion；已接入平台及业务类型决定模板。只渲染该模板允许的字段，服务端拒绝未知字段；未配置模板的平台禁止新建并提示“该平台接入参数尚未配置，请联系技术处理”。全部公钥/密钥类文本设置传输上限16KiB，具体平台可更小；不得破坏多行密钥内部换行。
+默认按创建时间倒序，同时间按商户ID倒序。加载、无结果、请求失败分别提示；失败提供重试，不显示成空数据。修改成功保留筛选条件并刷新，修改失败保留原状态；删除当前页最后一条后回到最后一个有效页。
 
-新增切换平台会清空旧平台接入参数，已有输入时先确认；基础名称、商户号、备注保留。编辑页不返回历史密钥，显示“已配置 · 留空保留”。需替换时点击“更换”输入完整新值，未切换更换模式的字段不提交；进入更换模式后空值报错，不表示清空。当前必需字段不允许删除；可选字段若需清空，必须提供明确“清空该字段”动作与确认，不能把未填写当清空。
+## 4. 新增与编辑商户
 
-保存校验在前后端执行。失败保留本次表单并定位错误。提交期间禁用保存按钮；后端以幂等键防止双击重复创建。取消关闭不保存，已变更表单关闭时提示“当前修改尚未保存，确认放弃？”
+| 字段 | 展示与业务规则 |
+|---|---|
+| 业务类型 | 由当前支付/代付页面决定，不可转换 |
+| 地区、所属站点 | 新增时按当前有权操作的站点自动填充；编辑弹窗不显示这两项，原归属不变 |
+| 商户名称 | 必填，去首尾空格后1–64字；同站点、同类型不允许重名，英文大小写不同也视为重名 |
+| 所属平台 | 新增可搜索单选，仅显示已接入就绪、全局启用、本站授权启用且币种兼容的平台；编辑不可改，换平台需新建账户 |
+| 商户号 | 必填，1–128字符，保留原有文本格式；同站点、同业务类型、同平台下不可重复；仅账户禁用、无通道绑定且无未完成订单时可修改 |
+| 公钥、密钥、MD5密钥等 | 按所选平台的实际要求展示，不要求每个平台填写相同字段；必填项显示星号；秘密参数使用隐私输入 |
+| APPID | 仅在平台需要时显示，最长128字符，保留前导0和大小写；必填规则按平台要求 |
+| 商户状态 | 新增默认启用；编辑时变更状态与列表启停遵守相同确认及限制 |
+| 备注 | 非必填，多行纯文本，最多500字；代付列表不显示但可在弹窗维护 |
 
-## 6. 启停、删除与订单影响
+开发核对实际接入参数后维护对应平台的表单及校验规则，运营只填写实际账户资料。不在总控提供参数模板界面。示例中的RSA、MD5等字段只用于演示，不能代替真实平台协议；参数表单未就绪的平台不能新增账户。
+
+新增时切换平台，已填入的旧平台接入参数需要清空，有输入时先确认；商户名称、商户号、备注保留。新增或保存前须满足当前平台必填与格式要求，缺失、超长、重复等错误明确定位到字段，不得保存无效配置。
+
+### 4.1 已配置参数与更换
+
+编辑时不展示历史秘密参数原文，只显示“已配置 · 留空保留”。未主动更换即保留原值，不能把空白或掩码当成新参数覆盖。
+
+需更换时，点击“更换”后填写完整新值并确认影响；进入更换模式后不填写会提示错误，不表示清空。必需参数不允许清空；若业务支持清空某个可选参数，应明确确认，不能因未输入而误删。
+
+参数变化只影响确认生效后的新业务，已有订单仍需正常处理。不支持安全在线更换的平台不提供更换入口，具体可支持的平台范围由开发接入核对。名称和备注维护不应触发密钥替换。
+
+### 4.2 保存、取消与异常
+
+提交期间防止重复点击，不因重复提交创建多个账户。成功后关闭弹窗并刷新列表；失败保留输入并说明原因。多人同时修改时不能覆盖已生效的他人变更，应提示刷新后处理；结果尚未明确时不能直接提示成功或重复创建。
+
+取消不保存；有未保存修改时，关闭需确认是否放弃。新增、编辑、列表启停使用一致的业务限制，不能通过换一个入口绕过限制。
+
+## 5. 总控授权与实际可用性
+
+商户账户开关只表示账户自身是否开启。发起新业务还须同时满足：平台已接入且全局启用、站点启用且币种匹配、本站对应平台授权启用、账户启用且参数有效、通道启用且符合现有业务限制。
+
+| 上层状态 | 站点应展示与允许的操作 | 业务影响 |
+|---|---|---|
+| 未授权 | 新增候选不显示该平台；已有历史账户保留 | 不允许新建、启用账户、修改接入凭据或发起新请求 |
+| 授权启用 | 平台及站点也可用时才进入新增候选 | 仍需账户、通道及其他条件通过，不等于立即可用 |
+| 授权禁用 | 原账户保留，可查看、改名称/备注或禁用；不能启用或修改接入凭据 | 不新增或启用相关通道，不发起新业务；历史订单继续处理 |
+| 平台全局禁用 | 所有站点的新建候选隐藏该平台；已有账户保留，相关限制同授权禁用 | 覆盖各站点授权，单独启用授权不能恢复平台 |
+| 站点禁用 | 站点不可开展新业务；已有配置和关系保留 | 不能因账户或授权开启而继续发起请求 |
+| 恢复平台/授权 | 满足条件后重新可选 | 不自动打开已关闭账户或通道，不自动补发挂起代付 |
+
+列表列顺序保持不变。平台或本站授权禁用时，在所属平台单元格下方及编辑信息中提示对应原因；账户自身开关保留原状态，不能伪装为最终可用状态。恢复资格后原因消失，原有账户禁用设置保留。
+
+平台更名后，所属平台和筛选候选显示最新名称，账户名称、所属关系及历史订单不变。总控与站点的账户资料需保持一致，不建立两套可独立修改、相互冲突的配置。
+
+## 6. 账户启停、删除与订单影响
 
 ### 6.1 启用
 
-确认文案：“确认启用商户【名称】？启用后，其符合条件的关联通道可承接新的支付/代付请求。”
+二次确认：“确认启用商户【名称】？启用后，其符合条件的关联通道可承接新的支付/代付请求。”
 
-服务端再次校验平台可用、商户号和必需凭据齐全、用户权限与数据范围、版本无冲突。启用商户不会自动启用已禁用的通道。生效条件=平台可用 AND 商户启用 AND 通道启用 AND 现有业务限制通过。
+启用前确认平台、站点授权及站点有效、必需参数齐全、操作员有权操作。启用账户不自动启用通道，按完整可用条件承接新业务。失败保持原开关状态。
 
 ### 6.2 禁用
 
-确认弹窗展示商户名称、类型、关联通道数、未终态订单数，并提示：“禁用后停止通过该商户发起新请求；已有订单继续查询、接收回调和完成对账。”
+确认弹窗显示商户名称、业务类型、关联通道数、未完成订单数，并提示：“禁用后停止通过该商户发起新请求；已有订单继续查询、接收回调和完成对账。”
 
-禁用不修改通道本身的启停设置；恢复商户后仍按通道原状态计算可用性。对已创建但尚未发往三方的代付任务，在实际发送前重检商户可用状态；禁用时挂起等待人工处理，不自动切换商户再次付款。已发送订单保持原商户和订单快照，不因禁用丢弃回调、查单或冲正。充值回调同样继续处理，重复回调遵循既有幂等规则。
+禁用不改通道自身开关，也不改总控授权。禁用完成后，未发送任务不能继续发起请求；未发送代付挂起等待人工处理，不自动切换商户再次付款。已发送订单仍继续查询、接收通知、冲正及对账，重复通知不能导致重复入账或付款。
 
-状态请求成功后刷新真实状态；失败不改变开关。跨页/并发修改必须校验版本，冲突提示“数据已更新，请刷新后重试”。编辑中保存状态变化也执行同一组校验与影响确认。
+恢复账户后，原来禁用的通道仍保持禁用；挂起代付需人工复核，不自动补发。编辑表单中的状态变化同样需确认并遵守上述规则。
 
 ### 6.3 删除
 
-采用逻辑删除。仅“已禁用、关联通道数=0、未终态订单数=0”同时满足时允许。历史已终态订单不阻止逻辑删除，其商户引用及凭据版本引用必须保留用于审计和迟到回调。
+仅“账户已禁用、无通道绑定、无未完成订单”三项同时满足才允许删除。否则列明阻止原因，不提供强制删除。
 
-确认文案：“确认删除商户【名称】？删除后不再出现在可配置商户列表，历史订单和操作记录保留。” 不满足时列明阻止原因，不提供强制删除。列表删除后停留当前页，若本页清空则回退最后一个有效页。已删除记录仍占用商户号唯一键，避免同一接入身份重新创建导致回调归属混乱；恢复/复用由独立受控维护流程处理，本期不提供恢复入口。
+确认提示：“确认删除商户【名称】？删除后不再出现在可配置商户列表，历史订单和操作记录保留。” 已完成订单不阻止删除，但历史关联及后续订单处理能力须保留，不能因删除损失追溯信息。
 
-### 6.4 凭据替换
-
-变更凭据使用版本化保存；新请求使用新版本，历史订单保留其使用的商户及凭据版本引用。后台不输出密钥原文到日志、列表、异常信息或导出。替换需确认并提示对新请求的影响；不能以修改商户号来迁移未完成订单。第三方是否允许旧新密钥并行、回调验签轮换窗口需在各适配器联调时确认，未完成策略配置的平台不得开放在线换钥。
+已删除商户号不能在同站点、同类型、同平台直接重新创建，以免混淆订单归属；确需复用时走另行确认的维护流程，本期不提供恢复入口。
 
 ## 7. 权限与操作记录
 
-| 权限 | 控制范围 |
+支付和代付分别控制查看、新增、编辑、维护秘密参数、启停、删除及查看记录权限。无查看权限不显示菜单；无操作权限不显示对应操作，也不能从其他途径执行。只能管理账号有权访问的站点及账户。仅有查看权限不代表可查看密钥原文。
+
+新增、编辑、启用、禁用、删除均需记录操作时间、操作人、站点、账户类型、商户ID及名称、动作、非敏感内容变更前后和结果。参数更换仅记录已配置、已更换或已清空等动作，不显示秘密原文；列表、记录及错误提示均不得泄露密钥。
+
+## 8. 上线与业务验收
+
+上线前核对已有平台、账户、通道和站点授权，保留原有业务归属及历史订单。名称包含“代付”不能直接作为业务类型判断依据，归属不明确的资料需核对确认。旧通道入口更名后仍可访问原有功能，不出现两套商户或凭据配置。
+
+| 验收场景 | 应达到的结果 |
 |---|---|
-| merchant.payin.view / merchant.payout.view | 独立控制两类商户菜单、页面和读取API |
-| merchant.{type}.create | 新增按钮及提交API |
-| merchant.{type}.edit | 基础字段编辑 |
-| merchant.{type}.credential | 新建录入及替换凭据；无该权限不可完成需要凭据的新建 |
-| merchant.{type}.status | 启停及编辑表单状态变化 |
-| merchant.{type}.delete | 删除按钮及逻辑删除API |
-| merchant.{type}.audit | 操作记录读取 |
+| 导航与范围 | 支付/代付同级，无聚合入口或页内双页签；原通道入口更名且仍可用 |
+| 搜索与列表 | 条件、顺序、控件、列、居中样式、开关、图标、左侧分页符合原型；查询与重置正确 |
+| 两类账户 | 数据、授权和启停独立，支付操作不影响代付 |
+| 新增校验 | 缺必填、超长、重复时不能保存；商户号及APPID保留前导0和大小写 |
+| 编辑归属 | 不显示地区/所属站点；原归属不变，平台不可改；受限商户号不可改 |
+| 参数维护 | 切换平台使用对应字段；不主动更换时原秘密参数保留；取消无变化 |
+| 未授权/授权禁用/平台禁用 | 不可新增或启用相关账户，不产生新请求；历史可查且禁用原因明确 |
+| 启停及恢复 | 影响二次确认；账户、通道与授权状态不相互改写；不自动补发代付 |
+| 删除 | 不满足条件明确阻止；符合条件从配置列表移除，历史订单及记录保留 |
+| 失败、重复、同时修改 | 不显示虚假成功、不重复创建、不覆盖他人变更，失败可处理 |
+| 权限与记录 | 不可越权查看或操作；记录可追溯，秘密参数不外露 |
+| 原有业务 | 新旧入口资料一致，订单结果处理不因页面调整或禁用而中断 |
 
-页面控制不替代服务端鉴权；跨站点记录按不可访问返回，不泄露其他站点是否存在。无编辑权限但有查看权限时列表可查看，操作按钮隐藏；密钥不因拥有查看权限而返回原文。
+## 9. 如何查看本原型
 
-日志记录：操作时间、操作人ID及名称、所属站点、商户类型、商户ID及当时名称、动作、非敏感字段变更前后、结果、请求ID。凭据仅记录“未配置→已配置/已更换/已清空”和版本号。新增、编辑、启用、禁用、删除均写日志，失败写安全审计；不记录密钥原文、掩码局部值或输入请求体。
+联合HTML顶部切换“总控后台”和“站点后台”；两端右上角均可打开“原型说明”，无需独立说明文件。站点可演示菜单、筛选、分页、新增、编辑、状态确认、删除条件提示及操作记录。新增一个禁用且未绑定的账户，可演示成功删除。
 
-## 8. 开发接口契约（逻辑契约，接入现有网关）
-
-下列命名为新能力的逻辑接口，不声称当前系统已存在。开发可按现有API规范命名，但必须保持语义。
-
-| 能力 | 请求关键字段 | 响应/行为 |
-|---|---|---|
-| 查询商户 | type、regionId、siteId（搜索项“商户”的内部ID）、platformId、status、page、pageSize；两端统一参数，校验授权范围 | items、total；items含id、name、platform、createdAt、status、remark、version；不含密钥 |
-| 查询详情 | id、type | 基础字段、credentialConfigured、credentialSchema、关联数、未终态订单数、version；不返回历史秘密值 |
-| 平台候选及模板 | type、siteId；编辑带platformId | 平台支持类型/启用状态、schemaVersion、字段模板；候选需数据范围校验 |
-| 新增 | type、name、platformId、merchantNo、credentials、appId、status、remark、schemaVersion、idempotencyKey | 新id/version；站点身份由会话解析，不信任客户端传入站点 |
-| 编辑 | id、expectedVersion、修改的基础字段、credentialChanges | 未提交字段保持；每个凭据动作KEEP/REPLACE/CLEAR；校验类型和对应权限 |
-| 启停预检查 | id、targetStatus | counts、blockReasons、version；只为展示影响，提交时必须重检 |
-| 启停/删除提交 | id、expectedVersion、idempotencyKey；启停带targetStatus | 同事务校验状态、关联、订单、权限；返回新version |
-| 操作记录 | type、merchantId可选、分页 | 当前站点授权记录，默认时间倒序 |
-
-常见错误：VALIDATION_ERROR（定位字段）、DUPLICATE_NAME、DUPLICATE_MERCHANT_NO、PLATFORM_UNAVAILABLE、SCHEMA_CHANGED、VERSION_CONFLICT、MERCHANT_IN_USE、CREDENTIAL_ROTATION_UNSUPPORTED、FORBIDDEN、NETWORK_ERROR。网络超时结果不明确时先凭幂等键查结果，不能盲目再创建。
-
-数据建议按现有架构拆为平台定义、商户账户、加密凭据版本、通道绑定、审计记录。必须有站点/类型隔离及数据库唯一约束；新增/绑定/删除竞争条件用事务与约束解决，不能只做前端预检查。
-
-## 9. 现有数据接入与上线
-
-1. 盘点当前三方平台管理中的平台适配器、站点账户、支付/代付类型、三方商户号及通道外键；名称带“代付”不能替代明确业务类型字段。
-2. 按“站点+类型+平台+商户号”建立映射，重复或缺少明确类型的记录输出人工核对清单，不静默合并或自动猜测凭据。
-3. 优先复用已有商户账户记录，避免复制一套可独立编辑的凭据来源。需要新表时通过一对一映射迁移并使旧入口与新入口访问同一数据服务；不允许双写分叉。
-4. 保留原通道ID、排序、币种、单位、限额、状态与历史订单关系。接入后核对通道数、可用状态、订单查单/回调路由。原代付商户管理菜单同步更名为代付渠道管理，校验收藏的旧路由仍可打开原通道配置。
-5. 上线前完成各平台字段模板、权限、密钥加密和换钥能力清单；不支持在线换钥的平台隐藏更换操作，保留基础信息编辑。
-6. 灰度按站点启用新菜单结构，验证通过后扩大；回滚恢复旧菜单名称和入口，但必须保持账户及凭据版本一致，不回滚真实订单与交易状态。
-
-## 10. 验收清单
-
-| 编号 | 场景 | 预期 |
-|---|---|---|
-| A01 | 从侧栏打开支付/代付商户管理 | 支付商户管理与代付商户管理为同级菜单，无“商户管理”聚合入口及页内双页签；侧栏、面包屑和全局工作页签同步，站点上下文正确 |
-| A02 | 同平台有支付及代付 | 两类商户页面数据严格隔离，分别启停互不影响 |
-| A03 | 搜索区与列表展示验收 | 地区、商户、平台下拉及启用/禁用/全部单选顺序一致，无名称/ID搜索；居中普通文字、开启/关闭开关、编辑删除图标、左侧分页一致；组合查询及重置正确 |
-| A04 | 无结果/请求失败 | 分别显示空态/错误重试，不混淆 |
-| A05 | 新增缺必填、超长、重复 | 阻止保存并定位字段；后端同样拦截 |
-| A06 | 账号前导0/大小写 | 三方商户号和APPID按字符串原样保存 |
-| A07 | 切换平台 | 凭据字段随模板变化，旧凭据清空且不误提交 |
-| A08 | 编辑不更换密钥 | 不返回原文、不发送掩码、不覆盖原凭据 |
-| A09 | 替换密钥/取消 | 完整输入且二次确认才替换，取消不生效；不支持轮换的平台阻止 |
-| A10 | 修改平台/有绑定时改商户号 | 平台只读；受限制商户号修改被后端拒绝 |
-| A11 | 禁用有未终态订单商户 | 停止新请求，已发订单继续查单与回调，未发送代付挂起 |
-| A12 | 重新启用商户 | 不自动改变各通道状态，按整体可用条件生效 |
-| A13 | 删除启用/有绑定/有未终态订单账户 | 明确阻止；符合条件仅逻辑删除，历史引用保留 |
-| A14 | 并发编辑/重复提交/请求超时 | 版本冲突提示；幂等防重；先查询结果再重试 |
-| A15 | 无权限/跨站点访问 | 前后端均拦截，不泄露凭据及跨站点数据 |
-| A16 | 操作记录 | 操作人、时间、对象、结果完整，凭据仅记录动作 |
-| A17 | 迁移后旧入口访问 | 数据一致，不出现两套商户/密钥配置源 |
-| A18 | 时区/分页/最后一条删除 | 巴西时间、条数偏好和末页回退正确 |
-
-## 11. 原型使用说明
-
-本HTML同时包含交互原型与完整开发说明，无需其他说明文件、联网或安装依赖。点击右上角“开发说明”即可在当前原型中查看字段、交互、接口与验收规则，关闭说明后返回当前页面。支持同级支付/代付商户菜单、全局工作页签切换、筛选、分页、新增、编辑、状态二次确认、删除条件提示、操作记录、内嵌开发说明。演示账户关联数量用于展示不同分支，不能在原型中解除绑定。新增一个禁用且未绑定的账户可演示成功删除。
-
-原型不会校验真实密钥格式或调用真实服务；演示凭据只保存是否配置，不保存输入原文。账户列表与模拟日志仅保存在当前页面内存，刷新恢复初始数据。实际权限、并发、网络失败、订单与回调规则以本文为开发验收要求。
+两端演示数据各自独立，不实时联动。账户、授权、关联数量和日志均为模拟数据，刷新恢复初始内容；原型不保存输入的真实密钥、不发起实际支付。跨端授权生效、真实权限、订单及异常处理属于正式系统验收范围，不能以离线演示替代联调验收。
 &lt;/script&gt;
 &lt;script&gt;
 const $=id=&gt;document.getElementById(id),esc=v=&gt;String(v??&#x27;&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
@@ -507,7 +401,7 @@ try{[&#x27;pay&#x27;,&#x27;out&#x27;].forEach(t=&gt;{const n=Number(localStorage
 const typeName=()=&gt;type===&#x27;pay&#x27;?&#x27;支付&#x27;:&#x27;代付&#x27;;
 function toast(text){$(&#x27;toast&#x27;).textContent=text;$(&#x27;toast&#x27;).hidden=false;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=&gt;$(&#x27;toast&#x27;).hidden=true,2600)}
 function filtered(){const v=view[type];return items.filter(r=&gt;r.type===type&amp;&amp;r.region===v.region&amp;&amp;r.merchant===v.merchant&amp;&amp;(!v.platform||r.platform===v.platform)&amp;&amp;(!v.status||r.status===v.status)).sort((a,b)=&gt;b.created.localeCompare(a.created)||b.id-a.id)}
-function render(){const v=view[type],list=filtered(),pages=Math.max(1,Math.ceil(list.length/v.size));v.page=Math.max(1,Math.min(v.page,pages));$(&#x27;tab-pay&#x27;).classList.toggle(&#x27;selected&#x27;,type===&#x27;pay&#x27;);$(&#x27;tab-out&#x27;).classList.toggle(&#x27;selected&#x27;,type===&#x27;out&#x27;);$(&#x27;nav-pay&#x27;).classList.toggle(&#x27;on&#x27;,type===&#x27;pay&#x27;);$(&#x27;nav-out&#x27;).classList.toggle(&#x27;on&#x27;,type===&#x27;out&#x27;);$(&#x27;current-page&#x27;).textContent=typeName()+&#x27;商户管理&#x27;;document.title=&#x27;DD.GG · &#x27;+typeName()+&#x27;商户管理 · 需求原型 V1.4&#x27;;$(&#x27;add&#x27;).textContent=&#x27;新增&#x27;+typeName()+&#x27;商户&#x27;;$(&#x27;platform-label&#x27;).textContent=type===&#x27;pay&#x27;?&#x27;支付平台：&#x27;:&#x27;所属平台：&#x27;;$(&#x27;thead&#x27;).innerHTML=&#x27;&lt;tr&gt;&#x27;+[&#x27;商户ID&#x27;,&#x27;商户名称&#x27;,(type===&#x27;pay&#x27;?&#x27;所属支付平台&#x27;:&#x27;所属平台&#x27;),&#x27;创建时间&#x27;,&#x27;状态&#x27;,...(type===&#x27;pay&#x27;?[&#x27;备注&#x27;]:[]),&#x27;操作&#x27;].map(c=&gt;&#x27;&lt;th&gt;&#x27;+c+&#x27;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;;$(&#x27;rows&#x27;).innerHTML=list.slice((v.page-1)*v.size,v.page*v.size).map(r=&gt;`&lt;tr&gt;&lt;td&gt;${r.id}&lt;/td&gt;&lt;td class=&quot;name&quot; title=&quot;${esc(r.name)}&quot;&gt;${esc(r.name)}&lt;/td&gt;&lt;td&gt;${esc(r.platform)}&lt;/td&gt;&lt;td&gt;${r.created}&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;switch ${r.status===&#x27;on&#x27;?&#x27;enabled&#x27;:&#x27;&#x27;}&quot; aria-label=&quot;${r.status===&#x27;on&#x27;?&#x27;禁用&#x27;:&#x27;启用&#x27;} ${esc(r.name)}&quot; onclick=&quot;toggleStatus(${r.id})&quot;&gt;${r.status===&#x27;on&#x27;?&#x27;开启&#x27;:&#x27;关闭&#x27;}&lt;/button&gt;&lt;/td&gt;${type===&#x27;pay&#x27;?`&lt;td class=&quot;remark&quot; title=&quot;${esc(r.remark)}&quot;&gt;${esc(r.remark||&#x27;&#x27;)}&lt;/td&gt;`:&#x27;&#x27;}&lt;td class=&quot;operations&quot;&gt;&lt;button class=&quot;icon-button&quot; title=&quot;编辑&quot; aria-label=&quot;编辑 ${esc(r.name)}&quot; onclick=&quot;openEdit(${r.id})&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M13 5H5v15h15v-8M10 14l1-4L19 2l3 3-8 8-4 1Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;op-divider&quot;&gt;&lt;/span&gt;&lt;button class=&quot;icon-button danger&quot; title=&quot;删除&quot; aria-label=&quot;删除 ${esc(r.name)}&quot; onclick=&quot;removeItem(${r.id})&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 9v9M14 9v9&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||`&lt;tr&gt;&lt;td class=&quot;empty&quot; colspan=&quot;${type===&#x27;pay&#x27;?7:6}&quot;&gt;暂无符合条件的商户&lt;/td&gt;&lt;/tr&gt;`;$(&#x27;total&#x27;).textContent=&#x27;共 &#x27;+list.length+&#x27; 条数据&#x27;;$(&#x27;page&#x27;).textContent=v.page;$(&#x27;size&#x27;).value=v.size;$(&#x27;prev&#x27;).disabled=v.page&lt;=1;$(&#x27;next&#x27;).disabled=v.page&gt;=pages;$(&#x27;prev&#x27;).hidden=pages===1;$(&#x27;next&#x27;).hidden=pages===1;}
+function render(){const v=view[type],list=filtered(),pages=Math.max(1,Math.ceil(list.length/v.size));v.page=Math.max(1,Math.min(v.page,pages));$(&#x27;tab-pay&#x27;).classList.toggle(&#x27;selected&#x27;,type===&#x27;pay&#x27;);$(&#x27;tab-out&#x27;).classList.toggle(&#x27;selected&#x27;,type===&#x27;out&#x27;);$(&#x27;nav-pay&#x27;).classList.toggle(&#x27;on&#x27;,type===&#x27;pay&#x27;);$(&#x27;nav-out&#x27;).classList.toggle(&#x27;on&#x27;,type===&#x27;out&#x27;);$(&#x27;current-page&#x27;).textContent=typeName()+&#x27;商户管理&#x27;;document.title=&#x27;DD.GG · &#x27;+typeName()+&#x27;商户管理 · 需求原型 V1.5&#x27;;$(&#x27;add&#x27;).textContent=&#x27;新增&#x27;+typeName()+&#x27;商户&#x27;;$(&#x27;platform-label&#x27;).textContent=type===&#x27;pay&#x27;?&#x27;支付平台：&#x27;:&#x27;所属平台：&#x27;;$(&#x27;thead&#x27;).innerHTML=&#x27;&lt;tr&gt;&#x27;+[&#x27;商户ID&#x27;,&#x27;商户名称&#x27;,(type===&#x27;pay&#x27;?&#x27;所属支付平台&#x27;:&#x27;所属平台&#x27;),&#x27;创建时间&#x27;,&#x27;状态&#x27;,...(type===&#x27;pay&#x27;?[&#x27;备注&#x27;]:[]),&#x27;操作&#x27;].map(c=&gt;&#x27;&lt;th&gt;&#x27;+c+&#x27;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;;$(&#x27;rows&#x27;).innerHTML=list.slice((v.page-1)*v.size,v.page*v.size).map(r=&gt;`&lt;tr&gt;&lt;td&gt;${r.id}&lt;/td&gt;&lt;td class=&quot;name&quot; title=&quot;${esc(r.name)}&quot;&gt;${esc(r.name)}&lt;/td&gt;&lt;td&gt;${esc(r.platform)}&lt;/td&gt;&lt;td&gt;${r.created}&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;switch ${r.status===&#x27;on&#x27;?&#x27;enabled&#x27;:&#x27;&#x27;}&quot; aria-label=&quot;${r.status===&#x27;on&#x27;?&#x27;禁用&#x27;:&#x27;启用&#x27;} ${esc(r.name)}&quot; onclick=&quot;toggleStatus(${r.id})&quot;&gt;${r.status===&#x27;on&#x27;?&#x27;开启&#x27;:&#x27;关闭&#x27;}&lt;/button&gt;&lt;/td&gt;${type===&#x27;pay&#x27;?`&lt;td class=&quot;remark&quot; title=&quot;${esc(r.remark)}&quot;&gt;${esc(r.remark||&#x27;&#x27;)}&lt;/td&gt;`:&#x27;&#x27;}&lt;td class=&quot;operations&quot;&gt;&lt;button class=&quot;icon-button&quot; title=&quot;编辑&quot; aria-label=&quot;编辑 ${esc(r.name)}&quot; onclick=&quot;openEdit(${r.id})&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M13 5H5v15h15v-8M10 14l1-4L19 2l3 3-8 8-4 1Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class=&quot;op-divider&quot;&gt;&lt;/span&gt;&lt;button class=&quot;icon-button danger&quot; title=&quot;删除&quot; aria-label=&quot;删除 ${esc(r.name)}&quot; onclick=&quot;removeItem(${r.id})&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 9v9M14 9v9&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||`&lt;tr&gt;&lt;td class=&quot;empty&quot; colspan=&quot;${type===&#x27;pay&#x27;?7:6}&quot;&gt;暂无符合条件的商户&lt;/td&gt;&lt;/tr&gt;`;$(&#x27;total&#x27;).textContent=&#x27;共 &#x27;+list.length+&#x27; 条数据&#x27;;$(&#x27;page&#x27;).textContent=v.page;$(&#x27;size&#x27;).value=v.size;$(&#x27;prev&#x27;).disabled=v.page&lt;=1;$(&#x27;next&#x27;).disabled=v.page&gt;=pages;$(&#x27;prev&#x27;).hidden=pages===1;$(&#x27;next&#x27;).hidden=pages===1;}
 function restoreFilters(){const v=view[type];[&#x27;region&#x27;,&#x27;merchant&#x27;,&#x27;platform&#x27;].forEach(k=&gt;$(k).value=v[k]);[&#x27;on&#x27;,&#x27;off&#x27;,&#x27;all&#x27;].forEach(k=&gt;$(&#x27;status-&#x27;+k).checked=v.status===(k===&#x27;all&#x27;?&#x27;&#x27;:k));render()}
 function regionChanged(){const region=$(&#x27;region&#x27;).value;$(&#x27;merchant&#x27;).innerHTML=region===&#x27;BR&#x27;?&#x27;&lt;option value=&quot;762&quot;&gt;762&lt;/option&gt;&#x27;:&#x27;&lt;option value=&quot;&quot;&gt;请选择&lt;/option&gt;&#x27;;$(&#x27;merchant&#x27;).value=region===&#x27;BR&#x27;?&#x27;762&#x27;:&#x27;&#x27;;}
 function switchTab(t){type=t;restoreFilters()}
@@ -537,7 +431,7 @@ const deletedKeys=new Set();
 function confirmRemove(id){const r=items.find(x=&gt;x.id===id);if(!r||r.status===&#x27;on&#x27;||r.links||r.pending){closeModal(true);toast(&#x27;商户状态已变更，请重新操作&#x27;);return}audit(&#x27;删除&#x27;,r,&#x27;逻辑删除；历史订单和记录保留&#x27;);deletedKeys.add([r.type,r.platform,r.merchantNo].join(&#x27;|&#x27;));items=items.filter(x=&gt;x.id!==id);closeModal(true);render();toast(&#x27;删除成功&#x27;)}
 function showLogs(){dirty=false;modal(&#x27;商户操作记录&#x27;,`&lt;div class=&quot;infobox&quot;&gt;当前站点 · ${typeName()}商户；仅记录当前演示会话操作。时间为巴西时间 UTC−3。&lt;/div&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table class=&quot;logtable&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;操作时间&lt;/th&gt;&lt;th&gt;操作人&lt;/th&gt;&lt;th&gt;商户&lt;/th&gt;&lt;th&gt;动作&lt;/th&gt;&lt;th&gt;变更说明&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${logs.filter(x=&gt;x.type===type).map(x=&gt;`&lt;tr&gt;&lt;td&gt;${x.at}&lt;/td&gt;&lt;td&gt;${x.actor}&lt;/td&gt;&lt;td&gt;${esc(x.name)}&lt;br&gt;#${x.id}&lt;/td&gt;&lt;td&gt;${x.action}&lt;/td&gt;&lt;td&gt;${esc(x.detail)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;5&quot; class=&quot;empty&quot;&gt;暂无操作记录，请先在原型中完成一次新增或编辑&lt;/td&gt;&lt;/tr&gt;&#x27;}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;`,`&lt;button onclick=&quot;closeModal()&quot;&gt;关闭&lt;/button&gt;`,true)}
 function mdToHtml(md){const lines=md.split(&#x27;\n&#x27;),out=[];let table=false,list=false;const inline=s=&gt;esc(s).replace(/`([^`]+)`/g,&#x27;&lt;code&gt;$1&lt;/code&gt;&#x27;).replace(/\*\*([^*]+)\*\*/g,&#x27;&lt;strong&gt;$1&lt;/strong&gt;&#x27;);for(const line of lines){if(line.startsWith(&#x27;|&#x27;)){if(!table){out.push(&#x27;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&#x27;);table=true}if(/^\|[\s:|\-]+\|$/.test(line))continue;out.push(&#x27;&lt;tr&gt;&#x27;+line.slice(1,-1).split(&#x27;|&#x27;).map(c=&gt;&#x27;&lt;td&gt;&#x27;+inline(c.trim())+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;);continue}if(table){out.push(&#x27;&lt;/table&gt;&lt;/div&gt;&#x27;);table=false}if(/^[-\d]/.test(line)&amp;&amp;/^(- |\d+\. )/.test(line)){if(!list){out.push(&#x27;&lt;ul&gt;&#x27;);list=true}out.push(&#x27;&lt;li&gt;&#x27;+inline(line.replace(/^(- |\d+\. )/,&#x27;&#x27;))+&#x27;&lt;/li&gt;&#x27;);continue}if(list){out.push(&#x27;&lt;/ul&gt;&#x27;);list=false}const h=line.match(/^(#{1,3}) (.+)$/);if(h)out.push(`&lt;h${h[1].length}&gt;${inline(h[2])}&lt;/h${h[1].length}&gt;`);else if(line.trim())out.push(&#x27;&lt;p&gt;&#x27;+inline(line)+&#x27;&lt;/p&gt;&#x27;)}if(table)out.push(&#x27;&lt;/table&gt;&lt;/div&gt;&#x27;);if(list)out.push(&#x27;&lt;/ul&gt;&#x27;);return out.join(&#x27;&#x27;)}
-function showDoc(){dirty=false;modal(&#x27;开发说明 · V1.4&#x27;,`&lt;article class=&quot;doc&quot;&gt;${mdToHtml($(&#x27;requirements&#x27;).textContent)}&lt;/article&gt;`,`&lt;button onclick=&quot;window.print()&quot;&gt;打印说明&lt;/button&gt;&lt;button class=&quot;primary&quot; onclick=&quot;closeModal()&quot;&gt;返回原型&lt;/button&gt;`,true)}
+function showDoc(){dirty=false;modal(&#x27;原型说明 · V1.5&#x27;,`&lt;article class=&quot;doc&quot;&gt;${mdToHtml($(&#x27;requirements&#x27;).textContent)}&lt;/article&gt;`,`&lt;button onclick=&quot;window.print()&quot;&gt;打印说明&lt;/button&gt;&lt;button class=&quot;primary&quot; onclick=&quot;closeModal()&quot;&gt;返回原型&lt;/button&gt;`,true)}
 render();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 "></iframe>
