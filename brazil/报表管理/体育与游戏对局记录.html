@@ -14,10 +14,33 @@
 .action-tip::before {content:"";position:absolute;width:9px;height:9px;top:-4px;left:var(--arrow-x,50%);background:inherit;transform:translateX(-50%) rotate(45deg)}
 .action-tip.above::before {top:auto;bottom:-4px}
 @media print {.action-tip {display:none}}
+
+.client-layout{display:grid;grid-template-columns:minmax(300px,485px) minmax(220px,370px);gap:28px;align-items:start}
+.sport-phone{position:relative;overflow:hidden;background:#181818;color:#f8f8f8;height:clamp(560px,76vh,1106px);display:flex;flex-direction:column;font:15px/1.3 Roboto,Arial,sans-serif}
+.phone-head{position:relative;text-align:center;background:#37342f;padding:15px 40px;font-size:24px}
+.phone-head button{position:absolute;left:8px;top:7px;height:44px;width:42px;background:transparent;color:white;border:0;font-size:24px}
+.phone-tabs{display:flex;align-items:stretch;gap:16px;white-space:nowrap;overflow:auto;margin:0 4%;height:53px;flex-shrink:0;border-bottom:1px solid #484642;scrollbar-width:none;color:#b0aeae;font-size:14px}
+.phone-tabs span{display:grid;place-items:center}.phone-tabs b{display:grid;place-items:center;font-weight:500;color:#ffd742;border-bottom:2px solid #ffed22}
+.phone-filters{position:relative;z-index:2;display:flex;gap:clamp(4px,1.5vw,12px);padding:12px 4% 0}
+.phone-filters>button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#181818;color:white;border:1px solid #8c887d;border-radius:12px;padding:6px 9px;font-size:clamp(11px,3vw,15px);line-height:1.2}
+.phone-filters>button::after{display:inline-block;content:"";border:6px solid transparent;border-bottom:0;border-top:7px solid #878479;margin-left:7px;vertical-align:middle}
+.phone-filters>button[aria-expanded=true]::after{transform:rotate(180deg)}
+.phone-options{position:absolute;z-index:2;left:0;right:0;top:100%;background:#242320;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;box-shadow:0 6px 10px #0005}
+.phone-options button{background:transparent;color:#c4c2bb;padding:8px 2px;min-height:45px;border:1px solid #7a776e;font-size:13px}.phone-options button[aria-pressed=true]{background:#f0f53e;color:#171717}
+.phone-cover{position:absolute;inset:0;background:#0004;z-index:1}.sport-phone [hidden]{display:none}
+.phone-empty{flex:1;display:grid;place-content:center;justify-items:center;gap:18px;color:#9799a3;font-size:20px}.phone-empty svg{width:138px;height:116px}
+@media(max-width:950px){.client-layout{grid-template-columns:minmax(0,485px)}}
+@media(max-width:550px){body:has(#client.active) .layout>aside,body:has(#client.active) .top,body:has(#client.active) .toolbar,body:has(#client.active) .client-heading{display:none}body:has(#client.active) .content{padding:0}.sport-phone{height:100dvh}.client-layout{display:block}.client-notes{margin:12px}}
 </style></head><body>
-<div class="layout"><aside><div class="brand">DD.GG<small>BACK OFFICE · PRODUCT PROTOTYPE</small></div><div class="side-title">报表查询</div><button class="nav" data-page="game">游戏对局记录</button><button class="nav active" data-page="sports">体育对局记录 <span class="new">新增</span></button><div class="subnav"><button class="nav" data-page="diff">调研与差异对照</button><button class="nav" data-page="spec">原型说明</button></div><div class="side-note">熊猫功能对齐 / 2026.12.12<br>所有注单均为模拟数据<br>仅交互演示，不连接后台</div></aside><main><header class="top"><div>☰ &nbsp; 报表查询 &nbsp; / &nbsp; <b id="breadcrumb">体育对局记录</b></div><span>巴西 · UTC−3 &nbsp; | &nbsp; 产品评审原型</span></header><div class="toolbar"><button class="tab" data-page="game">游戏对局记录</button><button class="tab active" data-page="sports">体育对局记录</button><button class="tab" data-page="diff">差异对照</button><button class="tab" data-page="spec">原型说明</button><div class="prototype">按熊猫拆分展示 · 独立体育查询与投注详情</div></div><div class="content">
+<div class="layout"><aside><div class="brand">DD.GG<small>BACK OFFICE · PRODUCT PROTOTYPE</small></div><div class="side-title">报表查询</div><button class="nav" data-page="game">游戏对局记录</button><button class="nav active" data-page="sports">体育对局记录 <span class="new">新增</span></button><button class="nav" data-page="client">客户端体育投注记录</button><div class="subnav"><button class="nav" data-page="diff">调研与差异对照</button><button class="nav" data-page="spec">原型说明</button></div><div class="side-note">熊猫功能对齐 / 2026.12.12<br>所有注单均为模拟数据<br>仅交互演示，不连接后台</div></aside><main><header class="top"><div>☰ &nbsp; 报表查询 &nbsp; / &nbsp; <b id="breadcrumb">体育对局记录</b></div><span>巴西 · UTC−3 &nbsp; | &nbsp; 产品评审原型</span></header><div class="toolbar"><button class="tab" data-page="game">游戏对局记录</button><button class="tab active" data-page="sports">体育对局记录</button><button class="tab" data-page="client">客户端体育投注记录</button><button class="tab" data-page="diff">差异对照</button><button class="tab" data-page="spec">原型说明</button><div class="prototype">按熊猫拆分展示 · 独立体育查询与投注详情</div></div><div class="content">
 <section id="sports" class="screen active"><div class="heading"><div><h1>体育对局记录 <span class="tag green">新增页面</span></h1><div class="muted">沿用我方后台视觉，按熊猫体育记录的字段与操作展示。</div></div><button onclick="showPage('spec')">查看原型说明</button></div><div class="banner"><b>体育类型单独展示：</b>本页仅查询体育注单；原“游戏对局记录”的类型选项和“全部”查询均排除体育，历史体育记录统一在本页查询。</div><div id="sportsFilters" class="panel"></div><div class="panel table-panel"><div class="table-actions"><b>体育注单</b><span class="tag">一张投注单一行</span><div class="right"><span class="caption">仅查看详情，与熊猫体育页面一致</span></div></div><div class="scroll"><table id="sportsTable"></table></div><div class="foot"><span id="sportsCount"></span><span class="page">1</span><select aria-label="体育分页条数"><option>50 条/页</option><option>100 条/页</option><option>200 条/页</option><option>500 条/页</option><option>1000 条/页</option></select><span>模拟数据 · 可筛选、排序并打开详情</span></div></div><div class="note-grid"><div class="card"><h3>体育专属内容</h3><p>列表用“游戏分类、赔率”替代通用游戏页的“游戏名称、中奖倍数”，详情按“订单信息 + 投注内容”分区。</p><p class="caption">点击右侧蓝色“对局详情”图标可查看单式、串关、待结算、撤单及提前结算样例。</p></div><div class="card"><h3>与熊猫一致的展示边界</h3><p>游戏类型固定为“体育”，不可切换；体育页只提供详情入口，不出现刷新、撤单、结算等改单操作。</p><p class="caption">提前结算为结果字段，不提供执行提前结算的按钮。</p></div></div></section>
 <section id="game" class="screen"><div class="heading"><div><h1>游戏对局记录 <span class="tag orange">调整页面</span></h1><div class="muted">展示调整后的目标效果，体育不再混入通用游戏记录。</div></div><button onclick="showPage('diff')">查看双方差异</button></div><div class="banner"><b>已对齐熊猫：</b>移除体育类型；补充裂变来源筛选及列项；移除游戏房间列；游戏页范围筛选依次展示输赢值、中奖倍数、投注额；增加批量结算入口的展示。</div><div id="gameFilters" class="panel"></div><div class="panel table-panel"><div class="table-actions"><b>游戏注单</b><span class="tag orange">橙点标记对齐差异</span><div class="right"><button disabled title="本原型不执行后台数据操作">批量刷新</button><button disabled title="本原型不执行后台数据操作">批量撤单</button><button disabled title="需按权限和订单条件控制；原型仅展示">批量结算</button></div></div><div class="scroll"><table id="gameTable"></table></div><div class="foot"><span id="gameCount"></span><span class="page">1</span><select aria-label="游戏分页条数"><option>50 条/页</option><option>100 条/页</option><option>200 条/页</option><option>500 条/页</option><option>1000 条/页</option></select><span>游戏类型不含体育 · 非体育记录保留通用详情</span></div></div><div class="panel"><h3>本次对齐内容</h3><p>① 体育记录迁至独立页面　② 新增裂变来源筛选和列表列项　③ 移除游戏房间　④ 范围筛选顺序调整为输赢值、中奖倍数、投注额　⑤ 补齐批量结算入口　⑥ 通用详情保持现有内容。</p><p class="caption">双方游戏页均支持按中奖倍数筛选，结果可与列表的“中奖倍数”列核对。操作按钮的实际可用条件仍受权限、厂商和订单状态约束。</p></div></section>
+<section id="client" class="screen"><div class="heading client-heading"><h1>客户端 · 体育投注记录</h1></div><div class="client-layout">
+<div class="sport-phone" lang="pt-BR"><div class="phone-head"><button type="button" onclick="showPage('sports')" aria-label="Voltar">‹</button>Relatórios</div>
+<div class="phone-tabs"><span>Detalhes Da Conta</span><span>Recordes De Apostas</span><b>Aposta Esportiva</b><span>Relatório</span><span>Outros</span></div>
+<div class="phone-filters"><button type="button" aria-label="Período: Hoje" aria-controls="phoneOptions" aria-expanded="false">Hoje</button><button type="button" aria-label="Plataforma: Todas Plataformas" aria-controls="phoneOptions" aria-expanded="false">Todas Plataformas</button><button type="button" aria-label="Jogo: Todos Jogos" aria-controls="phoneOptions" aria-expanded="false">Todos Jogos</button><div class="phone-options" id="phoneOptions" hidden></div></div>
+<div class="phone-cover" hidden></div><div class="phone-empty" role="status"><svg aria-hidden="true" viewBox="0 0 140 116" fill="none"><defs><linearGradient id="paperShade" x2="0" y2="1"><stop stop-color="#393939"/><stop offset="1" stop-color="#282828"/></linearGradient></defs><path fill="#282828" d="M0 16Q1 2 15 2H39v14Z"/><path fill="url(#paperShade)" d="M12 2h82q14 0 14 14v80q0 16-14 16H35q-14 0-14-16V17q0-12-9-15Z"/><path d="M37 25h56M37 48h40M37 71h30" stroke="#1c1c1c" stroke-width="6" stroke-linecap="round"/><path d="M47 94h75q-1 18-16 18H37q12-1 10-18Z" fill="#323232"/><circle cx="106" cy="57" r="18" fill="#242424" stroke="#414141" stroke-width="7"/><path d="m120 71 15 15" stroke="#414141" stroke-width="9" stroke-linecap="round"/></svg>Sem Registros</div></div>
+<div class="panel client-notes"><h2>客户端原型说明</h2><p>会员从「Relatórios」进入「Aposta Esportiva」，查看自己的体育投注记录。</p><h3>筛选交互</h3><p>默认展示今天、全部平台、全部游戏。点击任一筛选项展开选项，选中后收起并更新条件。日期支持今天和近 3、5、7 天。</p><p>实查平台选项为全部平台和 Betby。选中 Betby 后，游戏选项仅显示 Todos Jogos。</p><h3>记录展示</h3><p>实查账号今天和近 7 天均无记录，页面显示 Sem Registros。有注单时的列表字段和详情样式待有记录的账号核对。</p><button type="button" onclick="showPage('sports')">返回后台体育对局记录</button></div></div></section>
 <section id="diff" class="screen research"><div class="heading"><div><h1>调研结论与差异对照</h1><div class="muted">实查对象：云桌面 tab1 我方 DD.GG、tab2 熊猫 Panda。调研日期：2026-12-12。</div></div><button onclick="window.print()">打印 / 保存 PDF</button></div><div class="banner"><b>结论：体育单独展示，并按熊猫对齐。</b>熊猫有独立体育菜单，通用游戏类型下拉不含体育；我方原页面可筛选体育，并查到 Betby 体育记录。本次目标将体育从通用游戏记录中拆出，使用专属列表及详情。</div><div class="anchor"><a href="#splitCompare">体育与游戏的差异</a><a href="#gameCompare">双方游戏记录差异</a><a href="#detailCompare">详情字段差异</a><a href="#evidence">调研边界</a></div>
 <div class="panel section" id="splitCompare"><h2>01 · 熊猫：游戏对局记录 vs 体育对局记录</h2><table class="compare"><thead><tr><th>对比项</th><th>游戏对局记录</th><th>体育对局记录</th><th>我方目标</th></tr></thead><tbody>
 <tr class="key"><td>菜单 / 数据范围</td><td>独立游戏对局记录；类型下拉可见全部、电子、棋牌、捕鱼、视讯、彩票，不含体育。</td><td>独立体育对局记录；游戏类型显示体育且禁用。</td><td>保持同样拆分。游戏页“全部”排除体育；体育页覆盖体育历史和新增注单。页面入口观察不能直接证明熊猫底层存储方式。</td></tr>
@@ -80,7 +103,7 @@ const sportRows=[
  {id:'s6',bet:'S000006',round:'R000006',member:'100006',vendorMember:null,betTime:'2026-12-12 01:25:00',settleTime:'2026-12-12 01:26:00',source:'代理渠道A',platform:'Betby',type:'体育',name:'Betby体育',nature:'三方',category:'Single bet',betType:null,stake:10,valid:0,win:0,odds:2,status:'玩家撤单',initial:null,end:null,balance:null,potential:20,cashout:null,user:'测试用户',events:[]}
 ];
 const gameRows=[{id:'g1',bet:'G000001',round:'GR000001',member:'200001',betTime:'2026-12-12 02:57:53',settleTime:'2026-12-12 02:57:53',source:'主域名',platform:'PP',type:'电子',name:'示例电子游戏A',nature:'三方',stake:0.4,valid:0.4,win:0.06,multiplier:1.15,status:'已结算',initial:63.41,end:63.47,balance:63.41,user:'正式用户'},{id:'g2',bet:'G000002',round:'GR000002',member:'200002',betTime:'2026-12-12 02:57:52',settleTime:'2026-12-12 02:57:52',source:'代理渠道A',platform:'PG',type:'电子',name:'示例电子游戏B',nature:'三方',stake:0.5,valid:0.5,win:-0.5,multiplier:0,status:'已结算',initial:11.98,end:11.48,balance:11.98,user:'正式用户'},{id:'g3',bet:'G000003',round:'GR000003',member:'200003',betTime:'2026-12-12 01:50:00',settleTime:'2026-12-12 01:51:00',source:'活动列表',platform:'MY',type:'棋牌',name:'示例棋牌游戏',nature:'自研',stake:10,valid:10,win:20,multiplier:3,status:'已结算',initial:100,end:120,balance:100,user:'正式用户'}];
-const titles={sports:'体育对局记录',game:'游戏对局记录',diff:'调研与差异对照',spec:'原型说明'};let lastFocus=null;const sortDesc={sports:true,game:true};
+const titles={client:'客户端体育投注记录',sports:'体育对局记录',game:'游戏对局记录',diff:'调研与差异对照',spec:'原型说明'};let lastFocus=null;const sortDesc={sports:true,game:true};
 function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(v){return v===null||v===undefined?'—':Number(v).toFixed(2)}function showPage(p){document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===p));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===p));document.getElementById('breadcrumb').textContent=titles[p];location.hash=p;window.scrollTo(0,0)}document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',()=>showPage(el.dataset.page)));
 function opts(values){return values.map(v=>`<option>${esc(v)}</option>`).join('')}
 function field(label,name,values,p,disabled=false){return `<div class="field"><label for="${p}_${name}">${label}</label>${values?`<select id="${p}_${name}" name="${name}" ${disabled?'disabled':''}>${opts(values)}</select>`:`<input id="${p}_${name}" name="${name}" placeholder="请输入" autocomplete="off">`}</div>`}
@@ -155,4 +178,52 @@ function selectAll(el){el.closest('table').querySelectorAll('tbody input[type=ch
 function detailRow(en,cn,v,copy=false){return `<tr><td>${esc(en)}</td><td>${esc(cn)}</td><td>${esc(v)} ${copy&&v!=null?`<button class="link" onclick="copyText('${v}')" aria-label="复制${cn}">⧉</button>`:''}</td></tr>`}function openDetail(p,id){lastFocus=document.activeElement;const r=(p==='sports'?sportRows:gameRows).find(x=>x.id===id);document.getElementById('modalTitle').textContent=(p==='sports'?'体育投注详情':'投注详情')+' · '+r.bet;let h='';if(p==='sports'){h=`<div class="caption">投注时间：${r.betTime}（UTC−3） &nbsp; | &nbsp; 模拟记录</div><h3>订单信息（Summary）</h3><table class="detail"><tbody>`;h+=detailRow('Member ID','会员ID',r.member,true)+detailRow('Vendor Member ID','厂商会员ID',r.vendorMember,true)+detailRow('Bet Slip No.','投注单号',r.bet,true)+detailRow('Transaction No.','对局号',r.round,true)+detailRow('Sport','游戏分类',r.category)+detailRow('Bet Type','串关类型',r.betType)+detailRow('Stake','投注金额',money(r.stake))+detailRow('Valid Stake','有效投注',money(r.valid))+detailRow('Total Odds@Eur','总赔率@欧盘','@'+money(r.odds)+'（欧盘）')+detailRow('Potential Win','预计可赢',money(r.potential))+detailRow('Settlement Status','结算状态',r.status)+detailRow('Settlement Time','结算时间',r.settleTime)+detailRow('Win / Loss','游戏输赢（玩家视角）',money(r.win))+detailRow('Cash Out','提前结算',r.cashout);h+='</tbody></table><h3>投注内容（Bet Items）</h3>';h+=r.events.length?r.events.map((e,i)=>`<div class="event"><div class="event-head"><span>投注项 ${i+1} / ${r.events.length}</span><span>${esc(e.teams)}</span></div><div class="event-grid">${[['开赛时间（UTC−3）',e.time],['是否滚球',e.live],['国家/地区',e.country],['联赛',e.league],['对阵',e.teams],['玩法',e.market],['投注选项',e.outcome],['赔率@欧盘','@'+money(e.odds)+'（欧盘）']].map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('')}</div></div>`).join(''):'<div class="empty">暂无投注内容<br><small>示例：厂商未返回投注项，保留订单摘要</small></div>'}else{h='<table class="detail"><tbody>'+[['会员ID',r.member],['投注单号',r.bet],['对局号',r.round],['游戏名称',r.name],['结算状态',r.status],['投注时间',r.betTime],['有效投注',money(r.valid)],['玩家输赢',money(r.win)],['结算时间',r.settleTime],['游戏结果','暂无游戏结果（模拟记录未设置厂商链接）']].map(([k,v])=>`<tr><td>${k}</td><td colspan="2">${esc(v)}</td></tr>`).join('')+'</tbody></table><div class="banner">通用详情结构与双方当前模板一致。体育记录已独立使用订单与投注项详情。</div>'}document.getElementById('modalBody').innerHTML=h;document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';document.querySelector('.close').focus()}
 function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';lastFocus?.focus()}document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target.id==='modalOverlay')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modalOverlay').classList.contains('open'))closeModal();if(e.key==='Tab'&&document.getElementById('modalOverlay').classList.contains('open')){const all=[...document.querySelector('.modal').querySelectorAll('button:not(:disabled),a[href],input,select,[tabindex="0"]')];const first=all[0],last=all[all.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});async function copyText(v){try{await navigator.clipboard.writeText(v);toast('已复制')}catch{toast('当前环境不支持自动复制，请手动选择文本')}}let toastTimer;function toast(s){const e=document.getElementById('toast');e.textContent=s;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',3000)}
 buildFilters('sports');buildFilters('game');render('sports');render('game');if(titles[location.hash.slice(1)])showPage(location.hash.slice(1));
+
+(() => {
+  const phone = document.querySelector('.sport-phone');
+  const triggers = Array.from(phone.querySelectorAll('.phone-filters > button'));
+  const menu = phone.querySelector('.phone-options');
+  const cover = phone.querySelector('.phone-cover');
+  const choices = [['Hoje','Últimos 3 Dias','Últimos 5 Dias','Últimos 7 Dias'],['Todas Plataformas','Betby'],['Todos Jogos']];
+  const names = ['Período','Plataforma','Jogo'];
+  let active = -1;
+  function close() {
+    triggers.forEach(button => button.setAttribute('aria-expanded','false'));
+    cover.hidden = menu.hidden = true;
+    active = -1;
+  }
+  triggers.forEach((button,index) => button.addEventListener('click', () => {
+    const wasOpen = active === index;
+    close();
+    if (wasOpen) return;
+    active = index;
+    button.setAttribute('aria-expanded','true');
+    menu.replaceChildren();
+    choices[index].forEach(value => {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.textContent = value;
+      option.setAttribute('aria-pressed', String(button.textContent === value));
+      option.onclick = () => {
+        button.textContent = value;
+        button.setAttribute('aria-label', names[index] + ': ' + value);
+        close();
+        button.focus();
+      };
+      menu.append(option);
+    });
+    cover.hidden = menu.hidden = false;
+  }));
+  cover.onclick = close;
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active >= 0) { triggers[active].focus(); close(); }
+  });
+  window.addEventListener('hashchange', close);
+  function centerTab() {
+    const strip = phone.querySelector('.phone-tabs');
+    const current = strip.querySelector('b');
+    if (strip.clientWidth) strip.scrollLeft = current.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - (strip.clientWidth - current.offsetWidth)/2;
+  }
+  new ResizeObserver(centerTab).observe(phone);
+})();
 </script></body></html>
